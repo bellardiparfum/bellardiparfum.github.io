@@ -29,7 +29,7 @@
   <div class="rule"></div>
   <p class="kicker">La collezione araba</p>
   <h1>Perfumes árabes, <em>escolhidos a dedo.</em></h1>
-  <p class="lead">Fixação de importado, a partir de R$ 100. Dez árabes que o Brasil inteiro aprovou, com ficha olfativa e para quem combina.</p>
+  <p class="lead">Fixação de importado. Perfumes a partir de R$ 100 e linha leve a partir de R$ 40. Dez árabes que o Brasil inteiro aprovou, com ficha olfativa e para quem combina.</p>
   <div class="top3" id="top3" aria-label="Mais vendidos"></div>
   <div class="hero-cta"><a class="solid" href="#colecao">Ver os 10</a><a href="#qt">Escolher um presente</a></div>
   <ul class="trust"><li>Marcas originais dos Emirados</li><li>Você paga na Amazon ou no Mercado Livre</li></ul>
@@ -48,6 +48,11 @@
 </header>
 <h2 class="sec" id="colecao"><small>A coleção</small>Dez fragrâncias</h2>
 <div class="dupe"><span>Lembra uma grife?</span><div id="dupes"></div></div>
+<section class="leve" aria-labelledby="lv">
+  <h3 id="lv">Para começar <small>até R$ 120</small></h3>
+  <p>O mesmo cheiro dos mais vendidos, em desodorante perfumado e body splash. Mais leve e dura menos que o perfume.</p>
+  <div id="leves"></div>
+</section>
 <div class="bar">
   <input class="search" id="q" type="search" placeholder="Buscar nota ou grife (oud, baunilha, Aventus)" aria-label="Buscar perfume">
   <div class="chips" id="f"></div>
@@ -73,7 +78,7 @@
   <p class="sig">BELLARDI PARFUM</p>
   <p>Curadoria de perfumaria árabe · Divinópolis-MG</p>
   <p><b>Aviso:</b> os links desta página são de afiliado. Se você comprar por eles, a Bellardi ganha uma pequena comissão e você não paga nada a mais. Como associado da Amazon, recebo por compras qualificadas.</p>
-  <p>Faixa de preço = referência do varejo online em dez/2026; o preço, o frete, o estoque e a garantia são da loja. As ilustrações dos frascos são próprias e não reproduzem a embalagem real. Notas olfativas: Parfumo, Scento e fichas dos fabricantes e lojas. Preço das grifes: Drogasil, 02/12/2026. As marcas citadas como comparação pertencem aos seus donos e não têm relação com esta página: a comparação é a opinião de quem usa, não uma cópia.</p>
+  <p>Faixa de preço = referência do varejo online em dez/2026; o preço, o frete, o estoque e a garantia são da loja. As ilustrações dos frascos são próprias e não reproduzem a embalagem real. Notas olfativas: Parfumo, Scento e fichas dos fabricantes e lojas. Preço das grifes e da linha leve: Drogasil e Raia, 02/12/2026. As marcas citadas como comparação pertencem aos seus donos e não têm relação com esta página: a comparação é a opinião de quem usa, não uma cópia.</p>
   <p>Lista revisada em <span id="rev"></span></p>
 </footer>
 </div>
@@ -139,6 +144,12 @@ const itens = [
   fx:4,pj:3,quem:"Quem prefere elegante e discreto; mais usado por homens.",oc:"Trabalho, reunião e jantar.",
   fxr:"R$ 150-180",a:"B0BGZJ6HQV",v:"970",fba:1,sim:["fakhar","badee"],src:"Ficha da loja French Fragrance (dura 8 a 10 h)"}
 ];
+/* Linha leve: preço de referência conferido em 02/12/2026 (Drogasil e Raia). Link = busca na Amazon e no Mercado Livre. */
+const leves = [
+ {id:"yara",n:"Yara",t:"desodorante perfumado 200 ml",fx:"R$ 40-60",q:"lattafa yara desodorante 200ml"},
+ {id:"asad",n:"Asad",t:"desodorante perfumado 200 ml",fx:"R$ 45-60",q:"lattafa asad desodorante 200ml"},
+ {id:"yara",n:"Yara",t:"body splash 250 ml",fx:"R$ 110-130",q:"lattafa yara body splash 250ml",sp:1}
+];
 const PUB = {F:"Feminino",M:"Masculino",U:"Unissex"};
 const LV = ["","Fraca","Leve","Moderada","Alta","Muito alta"];
 const byId = Object.fromEntries(itens.map(i => [i.id, i]));
@@ -154,7 +165,8 @@ function bottle(i){
   const shapes = [
     `<rect x="18" y="36" width="64" height="92" rx="14" fill="${c}"/><rect x="18" y="36" width="64" height="92" rx="14" fill="url(#${gid})"/>`,
     `<ellipse cx="50" cy="88" rx="38" ry="42" fill="${c}"/><ellipse cx="50" cy="88" rx="38" ry="42" fill="url(#${gid})"/>`,
-    `<path d="M26 36h48l10 18v66l-10 10H26l-10-10V54z" fill="${c}"/><path d="M26 36h48l10 18v66l-10 10H26l-10-10V54z" fill="url(#${gid})"/>`
+    `<path d="M26 36h48l10 18v66l-10 10H26l-10-10V54z" fill="${c}"/><path d="M26 36h48l10 18v66l-10 10H26l-10-10V54z" fill="url(#${gid})"/>`,
+    `<rect x="30" y="34" width="40" height="96" rx="8" fill="${c}"/><rect x="30" y="34" width="40" height="96" rx="8" fill="url(#${gid})"/>`
   ];
   return `<svg viewBox="0 0 100 134" role="img" aria-label="Ilustração do frasco">${grad}${shapes[i.sh]}${cap}<rect x="33" y="76" width="34" height="24" fill="#f6f1e7" opacity=".92"/><rect x="35" y="78" width="30" height="20" fill="none" stroke="#9c7a3c" stroke-width=".6"/><text x="50" y="92" font-size="11" text-anchor="middle" fill="#1b1713" font-family="Georgia,serif" font-style="italic">${esc(i.n.slice(0,1))}</text></svg>`;
 }
@@ -215,6 +227,10 @@ function abrir(id){ cur = "Tudo"; termo = ""; $("q").value = ""; draw();
   const el = $(id); el.querySelector("details").open = true;
   history.replaceState(null, "", "#" + id); el.scrollIntoView({behavior:"smooth", block:"start"}); }
 document.addEventListener("click", e => { const a = e.target.closest("a[data-open]"); if (!a) return; e.preventDefault(); abrir(a.dataset.open); });
+const amzBusca = q => "https://www.amazon.com.br/s?k=" + encodeURIComponent(q) + (AMAZON_TAG ? "&tag=" + encodeURIComponent(AMAZON_TAG) : "");
+function drawLeves(){ $("leves").innerHTML = leves.map(l => { const i = byId[l.id];
+  return `<div class="lv">${bottle(Object.assign({}, i, {id:i.id + "l" + (l.sp||0), sh: l.sp ? 0 : 3}))}<div><b>Lattafa ${esc(l.n)}</b><small>${esc(l.t)} · ${esc(l.fx)}</small><span><a href="${esc(amzBusca(l.q))}" rel="sponsored noopener" target="_blank">Amazon</a><a href="${esc(busca(l.q))}" rel="sponsored noopener" target="_blank">Mercado Livre</a></span></div></div>`; }).join(""); }
+drawLeves();
 $("top3").innerHTML = '<span class="t3h">Os 3 mais vendidos</span>' + ["khamrah","yara","asad"].map(k => mini(byId[k])).join("");
 $("dupes").innerHTML = itens.filter(i => i.lb).map(i => `<a href="#${i.id}" data-open="${i.id}">${esc(i.lb)} <b>${esc(i.n)}</b></a>`).join("");
 const resp = {};
@@ -233,7 +249,7 @@ function quiz(){
 }
 draw();
 fetch("afiliados.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
-  if(j && typeof j.amazon==="string" && /^[\w-]{3,40}$/.test(j.amazon.trim())){AMAZON_TAG=j.amazon.trim();draw();}
+  if(j && typeof j.amazon==="string" && /^[\w-]{3,40}$/.test(j.amazon.trim())){AMAZON_TAG=j.amazon.trim();draw();drawLeves();}
 }).catch(()=>{});
 </script>
 </body>
