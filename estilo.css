@@ -116,3 +116,11 @@ footer .sig{font:500 20px/1.2 var(--serif);letter-spacing:.2em;color:var(--ink)}
 .pick span{color:var(--muted);font-size:14.5px;display:block;margin:4px 0 12px}
 .pick a{display:inline-block;text-decoration:none;background:var(--btn);color:var(--btn-tx);font-weight:600;border-radius:2px;padding:10px 16px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
 .volta{display:inline-flex;align-items:center;min-height:44px}
+.hero-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0 0}
+.hero-cta a{text-decoration:none;border:1px solid var(--ink);border-radius:2px;padding:12px 20px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center}
+.hero-cta a.solid{background:var(--btn);color:var(--btn-tx);border-color:var(--btn)}
+#qt{scroll-margin-top:16px}
+.sec{scroll-margin-top:8px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,.sec,.quiz h2{text-wrap:balance}
