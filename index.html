@@ -6,7 +6,7 @@
 <title>Bellardi Parfum · perfumes árabes: Khamrah, Yara, Asad e parecidos com grife</title>
 <meta name="description" content="Perfumes árabes originais e linha leve a partir de R$ 40 (desodorante perfumado e body splash). Os 10 mais vendidos no Brasil com pirâmide olfativa, fixação, projeção e com qual grife cada um é comparado. Quiz de presente. Bellardi Parfum, Divinópolis-MG.">
 <meta property="og:title" content="Bellardi Parfum · a coleção árabe">
-<meta property="og:description" content="Khamrah, Yara, Asad, Club de Nuit e mais, descritos pelas notas. Ideia de presente de Natal.">
+<meta property="og:description" content="Os 10 árabes mais vendidos, com ficha olfativa e o perfume de grife que cada um lembra. Linha leve a partir de R$ 40.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bellardiparfum.github.io/">
 <meta property="og:image" content="https://bellardiparfum.github.io/og.jpg">
@@ -192,7 +192,7 @@ function card(i){
   const top3 = [...new Set([i.s,i.h,i.b].map(x => x.split(", ")[0].replace(/ \(.*\)/,"")))];
   return `
    <article class="item" id="${i.id}" style="--glow:${i.cor}55">
-     <div class="stage">${bottle(i)}<span class="tag fam">${esc(i.fam)}</span><span class="tag pub">${PUB[i.c]}</span></div>
+     <div class="stage">${bottle(i)}<span class="tag fam">${esc(i.fam)}</span><span class="tag pub">${PUB[i.c]}</span><span class="ilu">Imagem ilustrativa</span><a class="real" href="${esc(amz(i.a))}" rel="sponsored noopener" target="_blank">Ver foto real ↗</a></div>
      <div class="body">
        <div class="mk">${esc(i.mk)}</div>
        <h3>${esc(i.n)} <span class="ml">${esc(i.ml)}</span></h3>
