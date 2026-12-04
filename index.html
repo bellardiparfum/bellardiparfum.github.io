@@ -45,7 +45,7 @@
     <div class="qrow"><span>Pra quando?</span><div class="opts" data-q="m"><button data-v="dia">Dia e trabalho</button><button data-v="noite">Noite e festa</button></div></div>
     <div class="res" id="res" aria-live="polite"></div>
   </section>
-  <p class="lead" style="margin-top:14px"><a href="presente/">Guia de presente por perfil</a></p>
+  <p class="lead" style="margin-top:14px"><a href="presente/">Guia de presente por perfil</a> · <a href="original/">Como saber se é original</a></p>
 </header>
 <h2 class="sec" id="colecao"><small>A coleção</small>Dez fragrâncias</h2>
 <div class="dupe"><span>Lembra uma grife?</span><div id="dupes"></div></div>
@@ -71,7 +71,7 @@
   <details><summary>Qual perfume árabe lembra o Aventus?</summary><p>O Armaf Club de Nuit Intense Man é o mais comparado ao Creed Aventus: abacaxi, bétula defumada e almíscar. Não é igual nem cópia, mas segue a mesma linha frutada e defumada.</p></details>
   <details><summary>Qual árabe lembra o Sauvage Elixir?</summary><p>O Lattafa Asad: pimenta-preta, tabaco, café e baunilha. É mais doce e mais barato.</p></details>
   <details><summary>Khamrah é parecido com qual perfume?</summary><p>A comunidade compara o Khamrah ao Angels' Share, da Kilian: canela, tâmara, praliné e baunilha. Se quiser menos doce, vá de Khamrah Qahwa, que leva café.</p></details>
-  <details><summary>Perfume árabe é original?</summary><p>Lattafa, Armaf e Al Wataniah são marcas reais dos Emirados, não réplicas. O cuidado é com o vendedor: prefira "enviado pela Amazon" ou loja oficial e peça nota fiscal.</p></details>
+  <details><summary>Perfume árabe é original?</summary><p>Lattafa, Armaf e Al Wataniah são marcas reais dos Emirados, não réplicas. O cuidado é com o vendedor: prefira "enviado pela Amazon" ou loja oficial e peça nota fiscal. <a href="original/">Guia: como saber se é original</a>.</p></details>
   <details><summary>Qual perfume árabe dar de presente de Natal?</summary><p>Pra ela, Yara (doce cremoso) ou Sabah Al Ward (floral, o mais em conta). Pra ele, Asad (marcante) ou Fakhar Black (fresco, pro dia). Sem saber o gosto, Khamrah agrada os dois.</p></details>
 </section>
 <p class="manifesto">“Perfume bom não precisa custar uma fortuna. Precisa ser escolhido com cuidado.”<small>Bellardi Parfum</small></p>
@@ -210,6 +210,7 @@ function card(i){
          <div class="sim"><span class="ml">Parecidos:</span>${i.sim.map(k => `<a href="#${k}">${esc(byId[k].n)}</a>`).join("")}</div>
          <p class="src">Fonte das notas: ${esc(i.src)}.</p>
        </details>
+       <a class="mais" href="perfume/${i.id}/">Página completa do ${esc(i.n)} →</a>
        <div class="btns">${pv(i)}${btn(amz(i.a),pvOn(i)?"":"amz","Ver na Amazon")}${btn(i.ml_link || busca(nome(i)),"","Mercado Livre")}${btn(i.mg,"","Magalu")}</div>
      </div>
    </article>`;
