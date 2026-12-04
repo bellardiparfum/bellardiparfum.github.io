@@ -1,0 +1,139 @@
+/* Gera uma página por perfume em /perfume/<id>/ a partir dos dados do index.html.
+   Uso: node ferramentas/gerar-paginas.js   (rodar depois de mudar a lista de perfumes) */
+const fs = require("fs");
+const path = require("path");
+const ROOT = path.join(__dirname, "..");
+const BASE = "https://bellardiparfum.github.io";
+const HOJE = "2026-12-04";
+const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+const pick = (start, end) => { const a = html.indexOf(start); const b = html.indexOf(end, a); if (a < 0 || b < 0) throw new Error("não achei " + start); return html.slice(a, b + end.length); };
+const code = [
+  pick("const itens = [", "\n];"),
+  pick("const PUB = {", "};"),
+  pick("const LV = [", "];"),
+  pick("const esc = s =>", '"&quot;"}[ch]));'),
+  pick("function bottle(i){", "\n}"),
+  pick("const dots = n =>", '.join("")}</div>`;'),
+  "const preco = i => +i.fxr.match(/\\d+/)[0];",
+  "return {itens, PUB, LV, esc, bottle, dots, preco};"
+].join("\n");
+const {itens, PUB, LV, esc, bottle, dots, preco} = new Function(code)();
+const byId = Object.fromEntries(itens.map(i => [i.id, i]));
+const nome = i => i.mk + " " + i.n;
+const amz = a => "https://www.amazon.com.br/dp/" + a;
+const ml = i => "https://lista.mercadolivre.com.br/" + encodeURIComponent(nome(i).toLowerCase().replace(/\s+/g, "-"));
+const porMl = i => (preco(i) / parseInt(i.ml)).toFixed(2).replace(".", ",");
+const ICON = fs.readFileSync(path.join(ROOT, "index.html"), "utf8").match(/<link rel="icon"[^>]*>/)[0];
+const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">';
+const LOGO = '<a class="logo" href="../../" aria-label="Bellardi Parfum, início"><span class="mono">B</span><span class="word">BELLARDI</span><span class="sub">Parfum</span></a>';
+const TAGJS = `<script>
+fetch("../../afiliados.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
+  const t=j&&typeof j.amazon==="string"&&/^[\\w-]{3,40}$/.test(j.amazon.trim())?j.amazon.trim():"";
+  if(t) document.querySelectorAll("a[data-amz]").forEach(a=>{a.href=a.href.split("?")[0]+"?tag="+encodeURIComponent(t);});
+}).catch(()=>{});
+</script>`;
+const FOOT = `<footer>
+  <p class="sig">BELLARDI PARFUM</p>
+  <p>Curadoria de perfumaria árabe · Divinópolis-MG</p>
+  <p><b>Aviso:</b> os links são de afiliado. Se você comprar por eles, a Bellardi ganha uma pequena comissão e você não paga nada a mais. Como associado da Amazon, recebo por compras qualificadas. Preço, frete e garantia são da loja.</p>
+  <p>Faixa de preço = referência do varejo online em dez/2026. A ilustração do frasco é própria e não reproduz a embalagem real. As marcas citadas como comparação pertencem aos seus donos; a comparação é a opinião de quem usa, não uma cópia.</p>
+</footer>`;
+
+function pagina(i) {
+  const n = nome(i);
+  const titulo = `${n}: notas, fixação${i.lb ? " e com qual perfume parece" : " e para quem é"} · Bellardi Parfum`;
+  const desc = `${i.w} Pirâmide olfativa, fixação ${LV[i.fx].toLowerCase()}, projeção ${LV[i.pj].toLowerCase()}, para quem é e faixa de preço (${i.fxr}).`;
+  const url = `${BASE}/perfume/${i.id}/`;
+  const vale = `Vale para quem procura ${i.fam.toLowerCase()} com fixação ${LV[i.fx].toLowerCase()} e projeção ${LV[i.pj].toLowerCase()}, na faixa de ${i.fxr} (≈ R$ ${porMl(i)} por ml)` +
+    (i.lb ? `. Quem usa costuma comparar com o ${i.lb}${i.gp ? `, que custa ${i.gp}` : ""}; não é igual nem cópia, mas segue a mesma linha.` : ".") +
+    (i.fx <= 3 ? " Se o que você mais quer é durar o dia inteiro, veja também os parecidos abaixo." : "");
+  const faq = [
+    i.lb && {q: `O ${n} lembra qual perfume?`, a: `Quem usa costuma comparar com o ${i.lb}. Não é igual nem cópia, mas segue a mesma linha: ${i.w}`},
+    {q: `Quanto tempo dura o ${n}?`, a: `A fixação é ${LV[i.fx].toLowerCase()} e a projeção é ${LV[i.pj].toLowerCase()}, segundo a avaliação de quem usa (${i.src}).`},
+    {q: `O ${n} é masculino ou feminino?`, a: `${PUB[i.c]}. ${i.quem}`},
+    {q: `Quanto custa o ${n}?`, a: `A faixa no varejo online em dezembro de 2026 é de ${i.fxr} pelo frasco de ${i.ml}. Confira o preço final na loja.`}
+  ].filter(Boolean);
+  const ld = [
+    {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Bellardi Parfum","item":BASE + "/"},
+      {"@type":"ListItem","position":2,"name":n,"item":url}]},
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq.map(f => ({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a}}))}
+  ];
+  const sim = i.sim.map(k => byId[k]).map(s => `<a href="../${s.id}/">${bottle(s).replace('id="g' + s.id, 'id="s' + s.id).replace('url(#g' + s.id, 'url(#s' + s.id).replace('url(#g' + s.id, 'url(#s' + s.id)}<div><b>${esc(nome(s))}</b><small>${esc(s.fam)} · ${esc(s.fxr)}</small></div></a>`).join("");
+  return `<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(titulo)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta property="og:title" content="${esc(n)} · Bellardi Parfum">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${BASE}/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+${ICON}
+<link rel="canonical" href="${url}">
+${ld.map(x => `<script type="application/ld+json">${JSON.stringify(x)}</script>`).join("\n")}
+<meta name="theme-color" content="#f6f1e7">
+${FONTS}
+<link rel="stylesheet" href="../../estilo.css">
+</head>
+<body>
+<div class="topline">Curadoria <b>Bellardi</b> · Divinópolis · MG</div>
+<div class="wrap prod">
+<header>
+  ${LOGO}
+  <nav class="crumb" aria-label="Você está em"><a href="../../">Coleção</a> / <span>${esc(i.n)}</span></nav>
+</header>
+<main>
+  <div class="hero-prod">
+    <div class="stage" style="--glow:${i.cor}55">${bottle(i)}<span class="tag fam">${esc(i.fam)}</span><span class="tag pub">${PUB[i.c]}</span><span class="ilu">Imagem ilustrativa</span><a class="real" data-amz href="${amz(i.a)}" rel="sponsored noopener" target="_blank">Ver foto real ↗</a></div>
+    <div class="info">
+      <div class="mk">${esc(i.mk)}</div>
+      <h1>${esc(i.n)} <span class="ml">${esc(i.ml)}</span></h1>
+      <p class="why">${esc(i.w)}</p>
+      ${i.lb ? `<div class="lb">Lembra <b>${esc(i.lb)}</b>${i.gp ? `<span>, que custa ${esc(i.gp)}</span>` : ""}</div>` : ""}
+      <div class="meters">
+        <div class="meter"><small>Fixação <b>${LV[i.fx]}</b></small>${dots(i.fx)}</div>
+        <div class="meter"><small>Projeção <b>${LV[i.pj]}</b></small>${dots(i.pj)}</div>
+      </div>
+      <div class="facts"><span><b>${esc(i.fxr)}</b> · ≈ R$ ${porMl(i)}/ml</span><span class="proof">${esc(i.v)} avaliações na Amazon${i.fba ? " · enviado pela Amazon" : ""}</span></div>
+      <div class="btns"><a class="amz" data-amz href="${amz(i.a)}" rel="sponsored noopener" target="_blank">Ver na Amazon</a><a href="${ml(i)}" rel="sponsored noopener" target="_blank">Mercado Livre</a></div>
+    </div>
+  </div>
+  <section class="blk"><h2>Pirâmide olfativa</h2>
+    <div class="pyr"><div><b>Saída · primeiros minutos</b>${esc(i.s)}</div><div><b>Coração · primeiras horas</b>${esc(i.h)}</div><div><b>Fundo · o que fica na pele</b>${esc(i.b)}</div></div>
+    <p class="src">Fonte: ${esc(i.src)}.</p>
+  </section>
+  <section class="blk"><h2>Para quem é e quando usar</h2>
+    <dl><dt>Para quem</dt><dd>${esc(i.quem)}</dd><dt>Quando</dt><dd>${esc(i.oc)}</dd><dt>Tamanho</dt><dd>${esc(i.ml)}</dd></dl>
+  </section>
+  <section class="blk"><h2>Vale a pena?</h2><p>${esc(vale)}</p></section>
+  <section class="blk"><h2>Como comprar original</h2>
+    <p>Prefira "enviado pela Amazon" ou loja oficial, desconfie de preço muito abaixo dos outros anúncios e peça nota fiscal. <a href="../../original/">Guia completo</a>.</p>
+  </section>
+  <section class="blk"><h2>Parecidos</h2><div class="res">${sim}</div></section>
+  <p class="volta"><a href="../../">← Ver os 10 da coleção</a></p>
+</main>
+${FOOT}
+</div>
+${TAGJS}
+</body>
+</html>
+`;
+}
+
+for (const i of itens) {
+  const dir = path.join(ROOT, "perfume", i.id);
+  fs.mkdirSync(dir, {recursive: true});
+  fs.writeFileSync(path.join(dir, "index.html"), pagina(i));
+}
+
+/* sitemap */
+const urls = ["/", "/presente/", "/original/", ...itens.map(i => `/perfume/${i.id}/`)];
+fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  urls.map(u => `  <url><loc>${BASE}${u}</loc><lastmod>${HOJE}</lastmod></url>`).join("\n") + `\n</urlset>\n`);
+console.log("geradas", itens.length, "páginas");
