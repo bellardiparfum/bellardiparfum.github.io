@@ -71,7 +71,8 @@ function pagina(i) {
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${BASE}/og.jpg">
+<meta property="og:image" content="${url}og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 ${ICON}
 <link rel="canonical" href="${url}">
@@ -101,6 +102,7 @@ ${FONTS}
       </div>
       <div class="facts"><span><b>${esc(i.fxr)}</b> · ≈ R$ ${porMl(i)}/ml</span><span class="proof">${esc(i.v)} avaliações na Amazon${i.fba ? " · enviado pela Amazon" : ""}</span></div>
       <div class="btns"><a class="amz" data-amz href="${amz(i.a)}" rel="sponsored noopener" target="_blank">Ver na Amazon</a><a href="${ml(i)}" rel="sponsored noopener" target="_blank">Mercado Livre</a></div>
+      <a class="share" href="https://wa.me/?text=${encodeURIComponent(n + (i.lb ? ", o árabe que lembra " + i.lb : "") + ": " + url)}" target="_blank" rel="noopener">Mandar no WhatsApp</a>
     </div>
   </div>
   <section class="blk"><h2>Pirâmide olfativa</h2>
