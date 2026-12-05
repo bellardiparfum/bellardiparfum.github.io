@@ -101,7 +101,7 @@ ${FONTS}
         <div class="meter"><small>Projeção <b>${LV[i.pj]}</b></small>${dots(i.pj)}</div>
       </div>
       <div class="facts"><span><b>${esc(i.fxr)}</b> · ≈ R$ ${porMl(i)}/ml</span><span class="proof">${esc(i.v)} avaliações na Amazon${i.fba ? " · enviado pela Amazon" : ""}</span></div>
-      <div class="btns"><a class="amz" data-amz href="${amz(i.a)}" rel="sponsored noopener" target="_blank">Ver na Amazon</a><a href="${ml(i)}" rel="sponsored noopener" target="_blank">Mercado Livre</a></div>
+      <div class="btns"><a class="amz" data-amz href="${amz(i.a)}" rel="sponsored noopener" target="_blank">Ver na Amazon</a><a href="${i.ml_link || ml(i)}" rel="sponsored noopener" target="_blank">Mercado Livre</a></div>
       <a class="share" href="https://wa.me/?text=${encodeURIComponent(n + (i.lb ? ", o árabe que lembra " + i.lb : "") + ": " + url)}" target="_blank" rel="noopener">Mandar no WhatsApp</a>
     </div>
   </div>
