@@ -20,7 +20,8 @@ const code = [
 const {itens, PUB, LV, esc, bottle, dots, preco} = new Function(code)();
 const byId = Object.fromEntries(itens.map(i => [i.id, i]));
 const nome = i => i.mk + " " + i.n;
-const amz = a => "https://www.amazon.com.br/dp/" + a;
+const TAG = (JSON.parse(fs.readFileSync(path.join(ROOT, "afiliados.json"), "utf8")).amazon || "").trim();
+const amz = a => "https://www.amazon.com.br/dp/" + a + (TAG ? "?tag=" + encodeURIComponent(TAG) : "");
 const ml = i => "https://lista.mercadolivre.com.br/" + encodeURIComponent(nome(i).toLowerCase().replace(/\s+/g, "-"));
 const porMl = i => (preco(i) / parseInt(i.ml)).toFixed(2).replace(".", ",");
 const ICON = fs.readFileSync(path.join(ROOT, "index.html"), "utf8").match(/<link rel="icon"[^>]*>/)[0];
