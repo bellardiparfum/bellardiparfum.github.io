@@ -197,3 +197,5 @@ h1,.sec,.quiz h2{text-wrap:balance}
 .nota{scroll-margin-top:16px}
 .nota .res{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .notas-idx div{flex-wrap:wrap;justify-content:center}
+.par-btns{margin:-6px 0 8px}
+.pares .par{border-bottom-left-radius:0;border-bottom-right-radius:0}

@@ -150,7 +150,8 @@ console.log("geradas", itens.length, "páginas");
       <span class="g"><small>Se você gosta de</small><b>${esc(i.lb)}</b>${i.gp ? `<em>${esc(i.gp)}</em>` : ""}</span>
       <span class="seta" aria-hidden="true">→</span>
       <span class="a"><small>experimente</small><b>${esc(nome(i))}</b><em>${esc(i.fxr)}</em></span>
-    </a>`).join("\n");
+    </a>
+    <div class="par-btns btns"><a class="amz" data-amz href="${amz(i.a)}" rel="sponsored noopener" target="_blank">Ver na Amazon</a><a href="${i.ml_link || ml(i)}" rel="sponsored noopener" target="_blank">Mercado Livre</a></div>`).join("\n");
   const out = `<!doctype html>
 <html lang="pt-BR">
 <head>
