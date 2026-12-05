@@ -134,7 +134,7 @@ for (const i of itens) {
 }
 
 /* sitemap */
-const urls = ["/", "/presente/", "/original/", "/parecidos/", ...itens.map(i => `/perfume/${i.id}/`)];
+const urls = ["/", "/presente/", "/original/", "/parecidos/", "/notas/", ...itens.map(i => `/perfume/${i.id}/`)];
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map(u => `  <url><loc>${BASE}${u}</loc><lastmod>${HOJE}</lastmod></url>`).join("\n") + `\n</urlset>\n`);
@@ -198,4 +198,72 @@ ${TAGJS.replace("../../afiliados.json", "../afiliados.json")}
 `;
   fs.mkdirSync(path.join(ROOT, "parecidos"), {recursive: true});
   fs.writeFileSync(path.join(ROOT, "parecidos", "index.html"), out);
+}
+
+/* página /notas/: escolher pela nota que você gosta */
+{
+  const NOTAS = [
+    ["baunilha", "Baunilha", "Doce, quente e aconchegante. A nota que mais agrada no Brasil."],
+    ["café", "Café", "Torrado e um pouco amargo. Fica elegante à noite."],
+    ["canela", "Canela", "Especiada e quente, lembra doce de festa."],
+    ["oud", "Oud", "Madeira resinosa e intensa, a assinatura da perfumaria árabe."],
+    ["âmbar", "Âmbar", "Quente e envolvente, deixa rastro."],
+    ["almíscar", "Almíscar", "Cheiro de pele limpa. Segura o perfume por horas."],
+    ["patchouli", "Patchouli", "Terroso e amadeirado, dá profundidade."],
+    ["lavanda", "Lavanda", "Fresca e aromática, cara de banho tomado."],
+    ["bergamota", "Bergamota", "Cítrica e luminosa, a abertura clássica dos masculinos."],
+    ["fava-tonka", "Fava-tonka", "Doce como amêndoa e baunilha, mais seca."],
+    ["rosa", "Rosa", "Floral clássico, romântico."],
+    ["sândalo", "Sândalo", "Madeira cremosa e macia."]
+  ];
+  const tem = (i, k) => [i.s, i.h, i.b].join(", ").toLowerCase().includes(k);
+  const secoes = NOTAS.map(([k, t, d]) => {
+    const l = itens.filter(i => tem(i, k));
+    if (!l.length) return "";
+    return `  <section class="nota" id="${k}"><h2>${t} <small>${l.length} ${l.length > 1 ? "perfumes" : "perfume"}</small></h2><p>${d}</p>
+    <div class="res">${l.map(i => `<a href="../perfume/${i.id}/"><div><b>${esc(nome(i))}</b><small>${esc(i.fam)} · ${PUB[i.c]} · ${esc(i.fxr)}</small></div></a>`).join("")}</div></section>`;
+  }).filter(Boolean);
+  const indice = NOTAS.filter(([k]) => itens.some(i => tem(i, k))).map(([k, t]) => `<a href="#${k}">${t}</a>`).join("");
+  const url = `${BASE}/notas/`;
+  const out = `<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perfume árabe por nota: baunilha, café, oud, âmbar e mais · Bellardi Parfum</title>
+<meta name="description" content="Escolha o perfume árabe pela nota que você gosta: baunilha, café, canela, oud, âmbar, almíscar, lavanda. Cada nota explicada em uma frase.">
+<meta property="og:title" content="Perfume árabe pela nota que você gosta">
+<meta property="og:description" content="Baunilha, café, oud, âmbar: escolha pelo cheiro que você já ama.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${BASE}/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+${ICON}
+<link rel="canonical" href="${url}">
+<meta name="theme-color" content="#f6f1e7">
+${FONTS}
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<div class="topline">Curadoria <b>Bellardi</b> · Divinópolis · MG</div>
+<div class="wrap guide guia">
+<header>
+  ${LOGO.replace('href="../../"', 'href="../"')}
+  <p class="kicker">Pela nota</p>
+  <h1>Comece pelo cheiro <em>que você já ama.</em></h1>
+  <p class="lead">Gosta de baunilha? De café? Toque na nota e veja os árabes da coleção que a têm na pirâmide.</p>
+  <nav class="dupe notas-idx" aria-label="Notas"><div>${indice}</div></nav>
+</header>
+<main>
+${secoes.join("\n")}
+  <p class="src">Notas da pirâmide divulgada de cada perfume (fonte em cada ficha). O cheiro muda de pele pra pele.</p>
+  <p class="volta"><a href="../">← Ver os 10 da coleção</a></p>
+</main>
+${FOOT}
+</div>
+</body>
+</html>
+`;
+  fs.mkdirSync(path.join(ROOT, "notas"), {recursive: true});
+  fs.writeFileSync(path.join(ROOT, "notas", "index.html"), out);
 }
