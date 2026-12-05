@@ -193,3 +193,7 @@ h1,.sec,.quiz h2{text-wrap:balance}
 .par .seta{font:500 24px var(--serif);color:var(--gold)}
 @media (max-width:520px){.par{grid-template-columns:1fr;gap:6px}.par .seta{transform:rotate(90deg);justify-self:start}}
 .dupe span a{color:var(--gold-tx);letter-spacing:.1em;margin-left:6px}
+.nota h2 small{font:500 12px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-left:8px}
+.nota{scroll-margin-top:16px}
+.nota .res{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.notas-idx div{flex-wrap:wrap;justify-content:center}
