@@ -134,8 +134,68 @@ for (const i of itens) {
 }
 
 /* sitemap */
-const urls = ["/", "/presente/", "/original/", ...itens.map(i => `/perfume/${i.id}/`)];
+const urls = ["/", "/presente/", "/original/", "/parecidos/", ...itens.map(i => `/perfume/${i.id}/`)];
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map(u => `  <url><loc>${BASE}${u}</loc><lastmod>${HOJE}</lastmod></url>`).join("\n") + `\n</urlset>\n`);
 console.log("geradas", itens.length, "páginas");
+
+/* página /parecidos/: árabe que lembra perfume de grife */
+{
+  const lst = itens.filter(i => i.lb);
+  const faq = lst.map(i => ({q: `Qual perfume árabe lembra o ${i.lb}?`, a: `O ${nome(i)}. ${i.w} Faixa de ${i.fxr}${i.gp ? `, contra ${i.gp} do ${i.lb}` : ""}. Não é igual nem cópia: é a opinião de quem usa os dois.`}));
+  const url = `${BASE}/parecidos/`;
+  const linhas = lst.map(i => `    <a class="par" href="../perfume/${i.id}/">
+      <span class="g"><small>Se você gosta de</small><b>${esc(i.lb)}</b>${i.gp ? `<em>${esc(i.gp)}</em>` : ""}</span>
+      <span class="seta" aria-hidden="true">→</span>
+      <span class="a"><small>experimente</small><b>${esc(nome(i))}</b><em>${esc(i.fxr)}</em></span>
+    </a>`).join("\n");
+  const out = `<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perfume árabe parecido com Sauvage, Aventus e outros de grife · Bellardi Parfum</title>
+<meta name="description" content="Qual árabe lembra o Creed Aventus, o Dior Sauvage Elixir, o Angels' Share e o YSL Y. Lado a lado, com faixa de preço e ficha olfativa.">
+<meta property="og:title" content="Árabe que lembra perfume de grife">
+<meta property="og:description" content="Aventus, Sauvage Elixir, Angels' Share, YSL Y: o árabe de cada um, lado a lado.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${BASE}/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+${ICON}
+<link rel="canonical" href="${url}">
+<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq.map(f => ({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a}}))})}</script>
+<meta name="theme-color" content="#f6f1e7">
+${FONTS}
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<div class="topline">Curadoria <b>Bellardi</b> · Divinópolis · MG</div>
+<div class="wrap guide guia">
+<header>
+  ${LOGO.replace('href="../../"', 'href="../"')}
+  <p class="kicker">Lembra uma grife?</p>
+  <h1>O árabe de cada <em>perfume de grife.</em></h1>
+  <p class="lead">Quem usa os dois costuma comparar. Não é igual nem cópia: é a mesma linha de cheiro, por uma fração do preço. Toque para ver a ficha completa.</p>
+</header>
+<main>
+  <div class="pares">
+${linhas}
+  </div>
+  <p class="src">Preço das grifes: Drogasil, Raia e Drogaria São Paulo, 02/12/2026. Faixa dos árabes: varejo online, dez/2026. Onde o preço da grife não aparece, ele não foi conferido.</p>
+  <h2>Por que o árabe custa menos?</h2>
+  <p>Grande parte do preço de uma grife é marca, campanha e distribuição. As casas dos Emirados, como Lattafa e Armaf, vendem em volume e com menos custo de marketing. A fixação costuma ser alta porque a perfumaria árabe usa concentração forte, mas o cheiro muda de pele para pele.</p>
+  <h2>Antes de comprar</h2>
+  <p>Confira o vendedor e peça nota fiscal. <a href="../original/">Guia: como saber se é original</a>.</p>
+  <p class="volta"><a href="../">← Ver os 10 da coleção</a></p>
+</main>
+${FOOT}
+</div>
+${TAGJS.replace("../../afiliados.json", "../afiliados.json")}
+</body>
+</html>
+`;
+  fs.mkdirSync(path.join(ROOT, "parecidos"), {recursive: true});
+  fs.writeFileSync(path.join(ROOT, "parecidos", "index.html"), out);
+}
