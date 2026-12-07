@@ -30,7 +30,7 @@
   <div class="rule"></div>
   <p class="kicker">La collezione araba</p>
   <h1>Perfumes árabes, <em>escolhidos a dedo.</em></h1>
-  <p class="lead">Fixação de importado. Perfumes a partir de R$ 100 e linha leve a partir de R$ 40. Dez árabes que o Brasil inteiro aprovou, com ficha olfativa e para quem combina.</p>
+  <p class="lead">O cheiro do perfume de grife, por uma fração do preço. Dez árabes originais que o Brasil aprovou, a partir de R$ 100 (linha leve a partir de R$ 40), com ficha olfativa e compra direto na Amazon ou no Mercado Livre.</p>
   <div class="top3" id="top3" aria-label="Mais vendidos"></div>
   <div class="hero-cta"><a class="solid" href="#colecao">Ver os 10</a><a href="#qt">Escolher um presente</a></div>
   <ul class="trust"><li>Marcas originais dos Emirados</li><li>Você paga na Amazon ou no Mercado Livre</li></ul>
@@ -86,7 +86,7 @@
 <script>
 /* Comissão: o ID da Amazon vem do afiliados.json desta pasta (campo "amazon").
    Mercado Livre / Magalu: cole o link de afiliado no campo ml / mg. Campo ml vazio = busca normal do ML (sem comissão). */
-let AMAZON_TAG = "";
+let AMAZON_TAG = "bellardi-20"; // reserva; o afiliados.json manda
 const NATAL_ATE = "2026-12-25";
 /* PRÉ-VENDA LOCAL: liga quando o preço do distribuidor estiver fechado (on:true). */
 const PRE_VENDA = {on:false, wa:"5537991972904", cidades:"Divinópolis e Oliveira", itens:["B0B92Y18GT","B09C8VNWBP","B0B8TQ7YRW"]};
@@ -236,7 +236,7 @@ const amzBusca = q => "https://www.amazon.com.br/s?k=" + encodeURIComponent(q) +
 function drawLeves(){ $("leves").innerHTML = leves.map(l => { const i = byId[l.id];
   return `<div class="lv">${bottle(Object.assign({}, i, {id:i.id + "l" + (l.sp||0), sh: l.sp ? 0 : 3}))}<div><b>Lattafa ${esc(l.n)}</b><small>${esc(l.t)} · ${esc(l.fx)}</small><span><a href="${esc(amzBusca(l.q))}" rel="sponsored noopener" target="_blank">Amazon</a><a href="${esc(busca(l.q))}" rel="sponsored noopener" target="_blank">Mercado Livre</a></span></div></div>`; }).join(""); }
 drawLeves();
-$("top3").innerHTML = '<span class="t3h">Os 3 mais vendidos</span>' + ["khamrah","yara","asad"].map(k => mini(byId[k])).join("");
+$("top3").innerHTML = '<span class="t3h">Os 3 mais vendidos</span>' + ["khamrah","yara","asad"].map(k => { const i = byId[k]; return `<div class="t3">${mini(i)}<span class="t3b"><a class="amz" href="${esc(amz(i.a))}" rel="sponsored noopener" target="_blank">Amazon</a><a href="${esc(i.ml_link || busca(nome(i)))}" rel="sponsored noopener" target="_blank">Mercado Livre</a></span></div>`; }).join("");
 $("dupes").innerHTML = itens.filter(i => i.lb).map(i => `<a href="#${i.id}" data-open="${i.id}">${esc(i.lb)} <b>${esc(i.n)}</b></a>`).join("");
 const resp = {};
 document.querySelectorAll(".opts").forEach(g => g.addEventListener("click", e => {
