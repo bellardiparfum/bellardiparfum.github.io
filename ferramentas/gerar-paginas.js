@@ -4,7 +4,8 @@ const fs = require("fs");
 const path = require("path");
 const ROOT = path.join(__dirname, "..");
 const BASE = "https://bellardiparfum.github.io";
-const HOJE = "2026-12-04";
+const HOJE = "2026-12-07";
+const IG = "https://www.instagram.com/bellardiparfum/";
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const pick = (start, end) => { const a = html.indexOf(start); const b = html.indexOf(end, a); if (a < 0 || b < 0) throw new Error("não achei " + start); return html.slice(a, b + end.length); };
 const code = [
@@ -36,6 +37,7 @@ fetch("../../afiliados.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).the
 const FOOT = `<footer>
   <p class="sig">BELLARDI PARFUM</p>
   <p>Curadoria de perfumaria árabe · Divinópolis-MG</p>
+  <p class="ig"><a href="${IG}" rel="me noopener" target="_blank">Siga @bellardiparfum no Instagram</a></p>
   <p><b>Aviso:</b> os links são de afiliado. Se você comprar por eles, a Bellardi ganha uma pequena comissão e você não paga nada a mais. Como associado da Amazon, recebo por compras qualificadas. Preço, frete e garantia são da loja.</p>
   <p>Faixa de preço = referência do varejo online em dez/2026. A ilustração do frasco é própria e não reproduz a embalagem real. As marcas citadas como comparação pertencem aos seus donos; a comparação é a opinião de quem usa, não uma cópia.</p>
 </footer>`;
@@ -135,7 +137,7 @@ for (const i of itens) {
 }
 
 /* sitemap */
-const urls = ["/", "/presente/", "/original/", "/parecidos/", "/notas/", ...itens.map(i => `/perfume/${i.id}/`)];
+const urls = ["/", "/presente/", "/original/", "/parecidos/", "/notas/", "/fixacao/", "/feminino/", "/masculino/", ...itens.map(i => `/perfume/${i.id}/`)];
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   urls.map(u => `  <url><loc>${BASE}${u}</loc><lastmod>${HOJE}</lastmod></url>`).join("\n") + `\n</urlset>\n`);
@@ -269,3 +271,89 @@ ${FOOT}
   fs.mkdirSync(path.join(ROOT, "notas"), {recursive: true});
   fs.writeFileSync(path.join(ROOT, "notas", "index.html"), out);
 }
+
+/* Páginas de busca: /fixacao/ (ranking de fixação), /feminino/ e /masculino/ */
+function guia({dir, titulo, desc, kicker, h1, lead, lista, extra = "", faq = []}) {
+  const url = `${BASE}/${dir}/`;
+  const card = (i, n) => `    <article class="rk" id="${i.id}">
+      <span class="pos">${n}</span>
+      <div><a href="../perfume/${i.id}/"><b>${esc(nome(i))}</b></a><small>${esc(i.fam)} · ${PUB[i.c]} · ${esc(i.fxr)}</small>
+      <p>${esc(i.w)}</p>
+      <div class="meters"><div class="meter"><small>Fixação <b>${LV[i.fx]}</b></small>${dots(i.fx)}</div><div class="meter"><small>Projeção <b>${LV[i.pj]}</b></small>${dots(i.pj)}</div></div>
+      <div class="btns"><a class="amz" data-amz href="${amz(i.a)}" rel="sponsored noopener" target="_blank">Ver na Amazon</a><a href="${i.ml_link || ml(i)}" rel="sponsored noopener" target="_blank">Mercado Livre</a></div></div>
+    </article>`;
+  const ld = [{"@context":"https://schema.org","@type":"ItemList","name":h1.replace(/<[^>]+>/g, ""),"itemListElement":lista.map((i, k) => ({"@type":"ListItem","position":k + 1,"name":nome(i),"url":`${BASE}/perfume/${i.id}/`}))}];
+  if (faq.length) ld.push({"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq.map(f => ({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a}}))});
+  const out = `<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(titulo)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta property="og:title" content="${esc(titulo.split(" · ")[0])}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${BASE}/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+${ICON}
+<link rel="canonical" href="${url}">
+${ld.map(x => `<script type="application/ld+json">${JSON.stringify(x)}</script>`).join("\n")}
+<meta name="theme-color" content="#f6f1e7">
+${FONTS}
+<link rel="stylesheet" href="../estilo.css">
+<style>.rk{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.rk .pos{font:500 34px/1 var(--serif);color:var(--gold-tx);min-width:30px}.rk b{font:600 22px/1.2 var(--serif)}.rk small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}.rk p{margin:8px 0}.rk .meters{display:flex;gap:22px;margin:6px 0 10px}.rk a{text-decoration:none}.rk .btns{display:flex;gap:8px;flex-wrap:wrap}.rk .btns a{border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center;font-size:14px}.rk .btns a.amz{background:var(--btn);color:var(--btn-tx);border-color:var(--btn)}</style>
+</head>
+<body>
+<div class="topline">Curadoria <b>Bellardi</b> · Divinópolis · MG</div>
+<div class="wrap guide guia">
+<header>
+  ${LOGO.replace('href="../../"', 'href="../"')}
+  <p class="kicker">${kicker}</p>
+  <h1>${h1}</h1>
+  <p class="lead">${lead}</p>
+</header>
+<main>
+${lista.map((i, k) => card(i, k + 1)).join("\n")}
+${extra}
+  ${faq.length ? `<h2>Perguntas</h2>${faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join("")}` : ""}
+  <p class="src">Fixação e projeção: avaliação de quem usa, com a fonte em cada ficha (Parfumo, Scento, lojas). O cheiro e a duração mudam de pele para pele.</p>
+  <p class="volta"><a href="../">← Ver os 10 da coleção</a> · <a href="../#qt">Fazer o teste de 30 s</a></p>
+</main>
+${FOOT}
+</div>
+${TAGJS.replace("../../afiliados.json", "../afiliados.json")}
+</body>
+</html>
+`;
+  fs.mkdirSync(path.join(ROOT, dir), {recursive: true});
+  fs.writeFileSync(path.join(ROOT, dir, "index.html"), out);
+}
+const porFix = [...itens].sort((a, b) => b.fx - a.fx || b.pj - a.pj);
+guia({dir: "fixacao", titulo: "Perfume árabe que dura o dia todo: ranking de fixação · Bellardi Parfum",
+  desc: "Os perfumes árabes da coleção em ordem de fixação, com projeção, faixa de preço e fonte da avaliação. E 4 jeitos de fazer o perfume durar mais na pele.",
+  kicker: "Ranking de fixação", h1: "O perfume árabe <em>que dura o dia todo.</em>",
+  lead: "Os 10 da coleção em ordem de fixação, pela avaliação de quem usa. Fixação é quanto tempo o cheiro fica na pele; projeção é o quanto ele se espalha ao seu redor.",
+  lista: porFix,
+  extra: `  <h2>Como fazer o perfume durar mais</h2>
+  <ol><li>Passe logo depois do banho, com a pele hidratada: pele seca segura menos o perfume.</li><li>Borrife no pescoço, atrás da orelha e no pulso, onde a pele é mais quente.</li><li>Não esfregue os pulsos: só espere secar.</li><li>Guarde o frasco longe do sol e do calor do banheiro.</li></ol>`,
+  faq: [{q: "Qual perfume árabe tem a maior fixação?", a: `${porFix.slice(0, 2).map(nome).join(" e ")}, com fixação ${LV[porFix[0].fx].toLowerCase()} na avaliação de quem usa.`},
+        {q: "Perfume árabe dura mais que o nacional?", a: "Costuma durar mais porque muitos são EDP (concentração alta) com fundo de baunilha, âmbar, resinas e madeiras, que evaporam devagar. Mas depende do perfume e da pele."}]});
+const fem = itens.filter(i => i.c !== "M").sort((a, b) => (a.c === "F" ? 0 : 1) - (b.c === "F" ? 0 : 1) || b.fx - a.fx);
+guia({dir: "feminino", titulo: "Perfume árabe feminino: os mais vendidos, do doce ao floral · Bellardi Parfum",
+  desc: "Yara, Yara Candy, Sabah Al Ward e os unissex que elas mais usam. Notas, fixação, projeção e faixa de preço de cada um.",
+  kicker: "Pra ela", h1: "Perfume árabe <em>feminino.</em>",
+  lead: "Os femininos da coleção primeiro, depois os unissex que elas mais usam. Toque no nome para ver a ficha completa.",
+  lista: fem,
+  faq: [{q: "Qual o perfume árabe feminino mais vendido?", a: "O Lattafa Yara, com mais de 48 mil avaliações na Amazon: orquídea, frutas e baunilha cremosa."},
+        {q: "Qual perfume árabe feminino é mais barato?", a: "O Sabah Al Ward, da Al Wataniah, na faixa de R$ 100-130: flor de laranjeira, cacau e baunilha."}]});
+const masc = itens.filter(i => i.c !== "F").sort((a, b) => (a.c === "M" ? 0 : 1) - (b.c === "M" ? 0 : 1) || b.fx - a.fx);
+guia({dir: "masculino", titulo: "Perfume árabe masculino: os mais vendidos, do fresco ao marcante · Bellardi Parfum",
+  desc: "Asad, Club de Nuit Intense, Fakhar Black e os unissex que eles mais usam. Notas, fixação, projeção e faixa de preço de cada um.",
+  kicker: "Pra ele", h1: "Perfume árabe <em>masculino.</em>",
+  lead: "Os masculinos da coleção primeiro, depois os unissex que eles mais usam. Toque no nome para ver a ficha completa.",
+  lista: masc,
+  faq: [{q: "Qual perfume árabe masculino projeta mais?", a: "O Armaf Club de Nuit Intense Man: abacaxi, bétula defumada e almíscar, com projeção muito alta. Duas ou três borrifadas bastam."},
+        {q: "Qual perfume árabe masculino usar no trabalho?", a: "O Lattafa Fakhar Black: maçã, lavanda e madeiras, fresco e discreto, bom para o calor."}]});
+console.log("guias de busca geradas");
