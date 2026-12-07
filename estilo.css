@@ -199,3 +199,8 @@ h1,.sec,.quiz h2{text-wrap:balance}
 .notas-idx div{flex-wrap:wrap;justify-content:center}
 .par-btns{margin:-6px 0 8px}
 .pares .par{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.t3{display:grid;gap:0}
+.top3 .t3>a{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.t3b{display:flex;border:1px solid var(--line);border-top:0;border-radius:0 0 4px 4px;overflow:hidden}
+.t3b a{flex:1;text-align:center;text-decoration:none;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:10px 6px;min-height:40px;display:flex;align-items:center;justify-content:center;background:var(--card2);color:var(--ink)}
+.t3b a.amz{background:var(--btn);color:var(--btn-tx)}
