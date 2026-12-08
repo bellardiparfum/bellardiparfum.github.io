@@ -34,7 +34,7 @@
   <div class="top3" id="top3" aria-label="Mais vendidos"></div>
   <div class="hero-cta"><a class="solid" href="#colecao">Ver os 10</a><a href="#qt">Escolher um presente</a></div>
   <ul class="trust"><li>Marcas originais dos Emirados</li><li>Você paga na Amazon ou no Mercado Livre</li></ul>
-  <div class="bf" id="pv" hidden><span class="dot"></span><div><b>Entrega em mão em <span id="pvc"></span>:</b> original com nota fiscal, Pix na encomenda e 7 dias pra desistir com o lacre fechado. Toque em "Pedir com entrega em mão" no perfume.</div></div>
+  <div class="bf" id="pv" hidden><span class="dot"></span><div><b>Presente pronto em <span id="pvc"></span>:</b> perfume original e lacrado, comprado de vendedor com nota fiscal, embrulhado com cartão e entregue em mão antes do Natal. Pedidos até <span id="pva"></span>, Pix na encomenda e 7 dias pra desistir com o lacre fechado. Toque em "Presente pronto" no perfume.</div></div>
   <div class="bf" id="natal" hidden><span class="dot"></span><div><b>Faltam <span id="dias"></span> para o Natal.</b> Antes de fechar, confira o prazo de entrega na loja.</div></div>
   <section class="quiz" aria-labelledby="qt">
     <h2 id="qt">Qual fragrância dar (ou usar)?</h2>
@@ -96,7 +96,7 @@
 let AMAZON_TAG = "bellardi-20"; // reserva; o afiliados.json manda
 const NATAL_ATE = "2026-12-25";
 /* PRÉ-VENDA LOCAL: liga quando o preço do distribuidor estiver fechado (on:true). */
-const PRE_VENDA = {on:false, wa:"5537991972904", cidades:"Divinópolis e Oliveira", itens:["B0B92Y18GT","B09C8VNWBP","B0B8TQ7YRW"]};
+const PRE_VENDA = {on:true, wa:"5537991972904", cidades:"Divinópolis e Oliveira", ate:"18/12", itens:["B0B92Y18GT","B09C8VNWBP","B0B8TQ7YRW","B08HVXDLXK"], preco:{"B0B92Y18GT":"R$ 229","B09C8VNWBP":"R$ 259","B0B8TQ7YRW":"R$ 249","B08HVXDLXK":"R$ 219"}};
 const REVISADO_EM = "02/12/2026";
 /* id · mk marca · n nome · ml · c público (F/M/U) · fam família · e estilos do quiz · m momento · cor/sh = ilustração própria
    s/h/b = saída/coração/fundo · fx/pj = fixação/projeção (1-5) · fxr = faixa de preço de referência · a = ASIN · v = avaliações · fba · sim = parecidos · src = fonte */
@@ -186,13 +186,14 @@ const cats = [["Tudo","Tudo"],["F","Feminino"],["M","Masculino"],["U","Unissex"]
 let cur = "Tudo", termo = "";
 const $ = id => document.getElementById(id);
 $("rev").textContent = REVISADO_EM;
-$("pv").hidden = !PRE_VENDA.on; $("pvc").textContent = PRE_VENDA.cidades;
+$("pv").hidden = !PRE_VENDA.on; $("pvc").textContent = PRE_VENDA.cidades; $("pva").textContent = PRE_VENDA.ate;
 {const d=Math.ceil((new Date(NATAL_ATE+"T00:00:00-03:00")-new Date())/864e5);$("dias").textContent=d+(d===1?" dia":" dias");}
 $("natal").hidden = PRE_VENDA.on || !(new Date() < new Date(NATAL_ATE + "T00:00:00-03:00"));
 const pvOn = i => PRE_VENDA.on && PRE_VENDA.itens.includes(i.a);
 function pv(i){ if(!pvOn(i)) return "";
-  const t = "Oi! Vim pela Bellardi Parfum e quero o " + nome(i) + " com entrega em mão. Qual o valor?";
-  return `<a class="amz" style="background:var(--ok);border-color:var(--ok);color:#06231a" href="https://wa.me/${PRE_VENDA.wa}?text=${encodeURIComponent(t)}" rel="noopener" target="_blank">Pedir com entrega em mão</a>`; }
+  const pr = PRE_VENDA.preco[i.a] || "";
+  const t = "Oi! Vim pela Bellardi Parfum e quero o " + nome(i) + " como presente pronto" + (pr ? " (" + pr + ")" : "") + ", com entrega em mão em " + PRE_VENDA.cidades + ".";
+  return `<a class="amz" style="background:var(--ok);border-color:var(--ok);color:#06231a" href="https://wa.me/${PRE_VENDA.wa}?text=${encodeURIComponent(t)}" rel="noopener" target="_blank">Presente pronto${pr ? " · " + pr : ""}</a>`; }
 function btn(href, cls, label){ return href ? `<a class="${cls}" href="${esc(href)}" rel="sponsored noopener" target="_blank">${label}</a>` : ""; }
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 function card(i){
