@@ -101,6 +101,7 @@ dd{margin:0}
 .faq details{border-top:0;border-bottom:1px solid var(--line);padding:4px 2px}
 .faq summary{text-transform:none;letter-spacing:0;font-size:16px;font-weight:500}
 .faq p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+.aviso{max-width:640px;margin:34px auto 28px;padding:26px 22px;text-align:center;border:1px solid var(--line);border-radius:4px}.aviso h2{margin:0 0 10px;font:500 26px/1.2 var(--serif)}.aviso p{margin:0 0 18px;color:var(--ink);line-height:1.55}.aviso a.amz{display:inline-block;min-height:44px;padding:13px 24px;background:var(--btn);color:var(--btn-tx);border:1px solid var(--btn);border-radius:3px;text-decoration:none;font-weight:600}
 .manifesto{text-align:center;max-width:640px;margin:10px auto 30px;font:italic 400 22px/1.4 var(--serif);color:var(--ink)}
 .manifesto small{display:block;font:600 10.5px/1 system-ui,sans-serif;font-style:normal;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-tx);margin-top:12px}
 footer{border-top:1px solid var(--line);padding:22px 0 44px;font-size:13px;color:var(--muted);text-align:center}

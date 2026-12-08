@@ -38,6 +38,7 @@ const FOOT = `<footer>
   <p class="sig">BELLARDI PARFUM</p>
   <p>Curadoria de perfumaria árabe · Divinópolis-MG</p>
   <p class="ig"><a href="${IG}" rel="me noopener" target="_blank">Siga @bellardiparfum no Instagram</a></p>
+  <p class="ig"><a href="https://www.tiktok.com/@bellardi.perfume" rel="me noopener" target="_blank">Vídeos no TikTok: @bellardi.perfume</a></p>
   <p><b>Aviso:</b> os links são de afiliado. Se você comprar por eles, a Bellardi ganha uma pequena comissão e você não paga nada a mais. Como associado da Amazon, recebo por compras qualificadas. Preço, frete e garantia são da loja.</p>
   <p>Faixa de preço = referência do varejo online em dez/2026. A ilustração do frasco é própria e não reproduz a embalagem real. As marcas citadas como comparação pertencem aos seus donos; a comparação é a opinião de quem usa, não uma cópia.</p>
 </footer>`;
