@@ -1,0 +1,65 @@
+# Testa o site publicado da Bellardi Parfum de hora em hora, das 7h às 23h (Brasília).
+# Falhou? Espera 3 min e testa de novo: só abre/atualiza issue se falhar 2 vezes seguidas, e não repete o mesmo achado.
+# Nunca abre link de afiliado nem compra (qa/site-hora.mjs bloqueia ML e Amazon). Repo público = Actions grátis.
+name: "QA: site de hora em hora"
+on:
+  schedule:
+    - cron: "23 10-23 * * *"   # 7h23-20h23 em Brasília
+    - cron: "23 0-2 * * *"     # 21h23-23h23 em Brasília
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: qa-site-hora
+  cancel-in-progress: false
+jobs:
+  hora:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Playwright (fora do repo)
+        run: |
+          npm i --no-save --no-audit --no-fund --prefix "$RUNNER_TEMP/pw" playwright@1.63.0
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+          ln -s "$RUNNER_TEMP/pw/node_modules" node_modules
+      - name: Testar (2 tentativas)
+        id: run
+        continue-on-error: true
+        env:
+          OUT: ${{ runner.temp }}/qa
+        run: |
+          node qa/site-hora.mjs "https://bellardiparfum.github.io/" && exit 0
+          echo "Falhou 1x: nova tentativa em 3 min"; sleep 180
+          node qa/site-hora.mjs "https://bellardiparfum.github.io/"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-site-${{ github.run_id }}
+          path: ${{ runner.temp }}/qa
+          retention-days: 7
+      - name: Abrir/atualizar issue só se falhou 2 vezes
+        if: steps.run.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          F="$RUNNER_TEMP/qa/falhas.md"; [ -f "$F" ] || echo "Falha sem relatório (ver logs)." > "$F"
+          A=$(sed -E 's/[0-9]+ ?(ms|px|URLs)//g' "$F" | sha1sum | cut -c1-10)
+          printf '%s\n\nLogs: %s\n\n<!-- assinatura:%s -->\n' "$(cat "$F")" "$RUN_URL" "$A" > corpo.md
+          T="QA do site de hora em hora: falhas"
+          N=$(gh api "repos/${{ github.repository }}/issues?state=open&per_page=100" --jq ".[] | select(.title==\"$T\") | .number" | head -1)
+          if [ -z "$N" ]; then
+            gh api "repos/${{ github.repository }}/issues" -f title="$T" -F body=@corpo.md --jq .html_url
+          elif { gh api "repos/${{ github.repository }}/issues/$N" --jq .body; gh api "repos/${{ github.repository }}/issues/$N/comments?per_page=100" --jq '.[].body'; } | grep -q "assinatura:$A"; then
+            echo "Falha já registrada na issue #$N: não repito."
+          else
+            gh api "repos/${{ github.repository }}/issues/$N/comments" -F body=@corpo.md --jq .html_url
+          fi
