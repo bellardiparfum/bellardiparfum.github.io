@@ -203,5 +203,7 @@ h1,.sec,.quiz h2{text-wrap:balance}
 .t3{display:grid;gap:0}
 .top3 .t3>a{border-bottom-left-radius:0;border-bottom-right-radius:0}
 .t3b{display:flex;border:1px solid var(--line);border-top:0;border-radius:0 0 4px 4px;overflow:hidden}
-.t3b a{flex:1;text-align:center;text-decoration:none;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:10px 6px;min-height:40px;display:flex;align-items:center;justify-content:center;background:var(--card2);color:var(--ink)}
+.t3b a{flex:1;text-align:center;text-decoration:none;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:10px 6px;min-height:44px;display:flex;align-items:center;justify-content:center;background:var(--card2);color:var(--ink)}
 .t3b a.amz{background:var(--btn);color:var(--btn-tx)}
+.t3 a.t3p{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 8px;border:1px solid var(--ok);border-top:0;border-radius:0 0 4px 4px;background:var(--ok);color:var(--ok-ink);text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.t3:has(.t3p) .t3b{border-radius:0}
