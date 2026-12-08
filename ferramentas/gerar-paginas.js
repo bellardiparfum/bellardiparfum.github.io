@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const ROOT = path.join(__dirname, "..");
 const BASE = "https://bellardiparfum.github.io";
-const HOJE = "2026-12-07";
+const HOJE = "2026-12-08";
 const IG = "https://www.instagram.com/bellardiparfum/";
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const pick = (start, end) => { const a = html.indexOf(start); const b = html.indexOf(end, a); if (a < 0 || b < 0) throw new Error("não achei " + start); return html.slice(a, b + end.length); };

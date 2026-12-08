@@ -30,7 +30,7 @@
   <div class="rule"></div>
   <p class="kicker">La collezione araba</p>
   <h1>Perfumes árabes, <em>escolhidos a dedo.</em></h1>
-  <p class="lead">O cheiro do perfume de grife, por uma fração do preço. Dez árabes originais que o Brasil aprovou, a partir de R$ 100 (linha leve a partir de R$ 40), com ficha olfativa e compra direto na Amazon ou no Mercado Livre.</p>
+  <p class="lead">O cheiro do perfume de grife, por uma fração do preço. Dez árabes originais que o Brasil aprovou, a partir de R$ 140 (linha leve a partir de R$ 40), com ficha olfativa e compra direto na Amazon ou no Mercado Livre.</p>
   <div class="bf" id="pv" hidden><span class="dot"></span><div><b>🎁 Presente pronto em <span id="pvc"></span>:</b> original e lacrado (comprado com nota), embrulhado com cartão e entregue em mão. Pedidos até <span id="pva"></span>, Pix na encomenda, 7 dias pra desistir com o lacre fechado.</div></div>
   <div class="top3" id="top3" aria-label="Mais vendidos"></div>
   <div class="hero-cta"><a class="solid" href="#colecao">Ver os 10</a><a href="#qt">Escolher um presente</a></div>
@@ -96,7 +96,7 @@
 let AMAZON_TAG = "bellardi-20"; // reserva; o afiliados.json manda
 const NATAL_ATE = "2026-12-25";
 /* PRÉ-VENDA LOCAL: liga quando o preço do distribuidor estiver fechado (on:true). */
-const PRE_VENDA = {on:true, wa:"5537991972904", cidades:"Divinópolis e Oliveira", ate:"18/12", itens:["B0B92Y18GT","B09C8VNWBP","B0B8TQ7YRW","B08HVXDLXK"], preco:{"B0B92Y18GT":"R$ 229","B09C8VNWBP":"R$ 259","B0B8TQ7YRW":"R$ 249","B08HVXDLXK":"R$ 219"}};
+const PRE_VENDA = {on:true, wa:"5537991972904", cidades:"Divinópolis e Oliveira", ate:"18/12", itens:["B0B92Y18GT","B09C8VNWBP","B0B8TQ7YRW","B00M3IFUMK","B093ZM679D"], preco:{"B0B92Y18GT":"R$ 229","B09C8VNWBP":"R$ 259","B0B8TQ7YRW":"R$ 259","B00M3IFUMK":"R$ 279","B093ZM679D":"R$ 189"}};
 const REVISADO_EM = "02/12/2026";
 /* id · mk marca · n nome · ml · c público (F/M/U) · fam família · e estilos do quiz · m momento · cor/sh = ilustração própria
    s/h/b = saída/coração/fundo · fx/pj = fixação/projeção (1-5) · fxr = faixa de preço de referência · a = ASIN · v = avaliações · fba · sim = parecidos · src = fonte */
@@ -105,22 +105,22 @@ const itens = [
   w:"Canela, tâmara e baunilha. Doce e quente, o mais famoso da leva árabe.",
   s:"canela, noz-moscada, bergamota",h:"tâmara, praliné, tuberosa",b:"fava-tonka tostada, baunilha, benjoim, mirra, madeiras",
   fx:5,pj:4,quem:"Quem gosta de perfume doce e quente; serve pra ele e pra ela.",oc:"Noite, encontro e dias frios. No calor, 2 borrifadas bastam.",
-  fxr:"R$ 170-200",a:"B0B92Y18GT",v:"39 mil",fba:1,sim:["qahwa","asad"],lb:"Kilian Angels' Share",src:"Parfumo (fixação 8,4 e projeção 8,2 de 10)"},
+  fxr:"R$ 195-230",a:"B0B92Y18GT",v:"39 mil",fba:1,sim:["qahwa","asad"],lb:"Kilian Angels' Share",src:"Parfumo (fixação 8,4 e projeção 8,2 de 10)"},
  {id:"yara",ml_link:"https://meli.la/23vRswG",mk:"Lattafa",n:"Yara",ml:"100 ml EDP",c:"F",fam:"Doce frutado",e:["doce","floral"],m:["dia","noite"],cor:"#e8a0b8",sh:1,
   w:"Orquídea, frutas e baunilha cremosa. O feminino árabe mais avaliado.",
   s:"heliotrópio, orquídea, tangerina",h:"notas de confeitaria, frutas tropicais",b:"almíscar, baunilha, sândalo",
   fx:3,pj:3,quem:"Quem gosta de doce cremoso e delicado, sem ser enjoativo.",oc:"Dia a dia, trabalho e encontro. Fica gostoso de perto.",
-  fxr:"R$ 180-210",a:"B09C8VNWBP",v:"48 mil",fba:1,sim:["yaracandy","sabah"],src:"Parfumo (fixação 6,8 e projeção 6,5 de 10)"},
+  fxr:"R$ 220-230",a:"B09C8VNWBP",v:"48 mil",fba:1,sim:["yaracandy","sabah"],src:"Parfumo (fixação 6,8 e projeção 6,5 de 10)"},
  {id:"asad",ml_link:"https://meli.la/1YgwFWP",mk:"Lattafa",n:"Asad",ml:"100 ml EDP",c:"M",fam:"Especiado marcante",e:["marcante","amadeirado"],m:["noite"],cor:"#1c1c1c",sh:2,
   w:"Pimenta-preta, tabaco e baunilha. Marcante, bom para a noite.",
   s:"pimenta-preta, abacaxi, tabaco",h:"café, patchouli, íris",b:"âmbar, baunilha, madeiras secas, benjoim, ládano",
   fx:4,pj:4,quem:"Homem que gosta de cheiro presente, quente e com personalidade.",oc:"Noite, festa e frio. No trabalho, vá de leve.",
-  fxr:"R$ 170-200",a:"B0B8TQ7YRW",v:"30 mil",sim:["khamrah","cdni"],lb:"Dior Sauvage Elixir",src:"Notas da Lattafa citadas no Parfumo; fixação por relatos de usuários (8 h ou mais)"},
+  fxr:"R$ 215-225",a:"B0B8TQ7YRW",v:"30 mil",sim:["khamrah","cdni"],lb:"Dior Sauvage Elixir",src:"Notas da Lattafa citadas no Parfumo; fixação por relatos de usuários (8 h ou mais)"},
  {id:"cdni",ml_link:"https://meli.la/22kjp3k",mk:"Armaf",n:"Club de Nuit Intense Man",ml:"105 ml EDT",c:"M",fam:"Frutado defumado",e:["marcante","fresco"],m:["noite","dia"],cor:"#2b2f36",sh:2,
   w:"Abacaxi, bétula defumada e almíscar. Clássico de projeção.",
   s:"limão, abacaxi, bergamota, groselha-preta, maçã",h:"bétula defumada, jasmim, rosa",b:"almíscar, âmbar-gris, patchouli, baunilha",
   fx:4,pj:5,quem:"Quem quer ser notado; o masculino árabe mais vendido do mundo.",oc:"Saída, festa e evento. Projeta muito: 2 a 3 borrifadas.",
-  fxr:"R$ 240-280",a:"B00M3IFUMK",v:"76 mil",sim:["asad","fakhar"],lb:"Creed Aventus",gp:"R$ 3.619",src:"Pirâmide divulgada por lojas; fixação e projeção por relatos de usuários"},
+  fxr:"R$ 225-240",a:"B00M3IFUMK",v:"76 mil",sim:["asad","fakhar"],lb:"Creed Aventus",gp:"R$ 3.619",src:"Pirâmide divulgada por lojas; fixação e projeção por relatos de usuários"},
  {id:"badee",ml_link:"https://meli.la/2GhNx1q",mk:"Lattafa",n:"Bade'e Al Oud For Glory",ml:"100 ml EDP",c:"U",fam:"Oud amadeirado",e:["amadeirado","marcante"],m:["noite"],cor:"#5a2d82",sh:1,
   w:"Açafrão, oud e almíscar. O oud de entrada.",
   s:"açafrão, noz-moscada, lavanda",h:"oud (agarwood), patchouli",b:"oud, almíscar, madeiras",
@@ -145,7 +145,7 @@ const itens = [
   w:"Flor de laranjeira, cacau e baunilha. O melhor custo-benefício da lista.",
   s:"pimenta-rosa, tangerina",h:"flor de laranjeira, cacau, jasmim-sambac",b:"baunilha, fava-tonka, patchouli",
   fx:4,pj:3,quem:"Quem gosta de floral feminino e aconchegante.",oc:"Dia a dia, trabalho e encontro.",
-  fxr:"R$ 100-130",a:"B093ZM679D",v:"2 mil",sim:["yara","yaracandy"],src:"Ficha da loja Arabic Parfums (\"boa fixação, rastro envolvente\")"},
+  fxr:"R$ 140-165",a:"B093ZM679D",v:"2 mil",sim:["yara","yaracandy"],src:"Ficha da loja Arabic Parfums (\"boa fixação, rastro envolvente\")"},
  {id:"wazeer",ml_link:"https://meli.la/1eQ2ER6",mk:"Lattafa",n:"Al Noble Wazeer",ml:"100 ml EDP",c:"U",fam:"Amadeirado especiado",e:["amadeirado","fresco"],m:["dia","noite"],cor:"#1f4e5f",sh:2,
   w:"Lavanda, couro e vetiver. Sóbrio, para quem quer discreto.",
   s:"bergamota, pimenta",h:"lavanda, sálvia-esclareia, gerânio",b:"âmbar, vetiver, patchouli, couro",
@@ -245,7 +245,7 @@ const amzBusca = q => "https://www.amazon.com.br/s?k=" + encodeURIComponent(q) +
 function drawLeves(){ $("leves").innerHTML = leves.map(l => { const i = byId[l.id];
   return `<div class="lv">${bottle(Object.assign({}, i, {id:i.id + "l" + (l.sp||0), sh: l.sp ? 0 : 3}))}<div><b>Lattafa ${esc(l.n)}</b><small>${esc(l.t)} · ${esc(l.fx)}</small><span><a href="${esc(amzBusca(l.q))}" rel="sponsored noopener" target="_blank">Amazon</a><a href="${esc(busca(l.q))}" rel="sponsored noopener" target="_blank">Mercado Livre</a></span></div></div>`; }).join(""); }
 drawLeves();
-$("top3").innerHTML = '<span class="t3h">Os 3 mais vendidos</span>' + ["khamrah","yara","asad"].map(k => { const i = byId[k]; return `<div class="t3">${mini(i)}<span class="t3b"><a class="amz" href="${esc(amz(i.a))}" rel="sponsored noopener" target="_blank">Amazon</a><a href="${esc(i.ml_link || busca(nome(i)))}" rel="sponsored noopener" target="_blank">Mercado Livre</a></span>${pvOn(i) ? `<a class="t3p" href="${pvHref(i)}" rel="noopener" target="_blank">🎁 Presente pronto · ${PRE_VENDA.preco[i.a]}</a>` : ""}</div>`; }).join("");
+$("top3").innerHTML = '<span class="t3h">Os 3 mais vendidos</span>' + ["cdni","yara","khamrah"].map(k => { const i = byId[k]; return `<div class="t3">${mini(i)}<span class="t3b"><a class="amz" href="${esc(amz(i.a))}" rel="sponsored noopener" target="_blank">Amazon</a><a href="${esc(i.ml_link || busca(nome(i)))}" rel="sponsored noopener" target="_blank">Mercado Livre</a></span>${pvOn(i) ? `<a class="t3p" href="${pvHref(i)}" rel="noopener" target="_blank">🎁 Presente pronto · ${PRE_VENDA.preco[i.a]}</a>` : ""}</div>`; }).join("");
 $("dupes").innerHTML = itens.filter(i => i.lb).map(i => `<a href="#${i.id}" data-open="${i.id}">${esc(i.lb)} <b>${esc(i.n)}</b></a>`).join("");
 const resp = {};
 document.querySelectorAll(".opts").forEach(g => g.addEventListener("click", e => {
