@@ -207,3 +207,7 @@ h1,.sec,.quiz h2{text-wrap:balance}
 .t3b a.amz{background:var(--btn);color:var(--btn-tx)}
 .t3 a.t3p{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 8px;border:1px solid var(--ok);border-top:0;border-radius:0 0 4px 4px;background:var(--ok);color:var(--ok-ink);text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-align:center}
 .t3:has(.t3p) .t3b{border-radius:0}
+/* Pré-venda de Natal: link do aviso e botão "Presente pronto" nas páginas de perfume */
+.bf .pvlink{display:inline-block;margin-top:6px;font-weight:600;color:var(--ok-tx)}
+a.pvbtn{background:var(--ok);border-color:var(--ok);color:var(--ok-ink)}
+.pick a.pvbtn-link{background:var(--ok);color:var(--ok-ink)}

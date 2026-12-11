@@ -19,7 +19,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Bellardi Parfum", "url": "https://bellardiparfum.github.io/", "logo": "https://bellardiparfum.github.io/og.jpg", "description": "Curadoria de perfumaria árabe, Divinópolis-MG.", "sameAs": ["https://www.instagram.com/bellardiparfum/", "https://www.tiktok.com/@bellardi.perfume"]}</script>
 <meta name="theme-color" content="#f6f1e7">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&display=swap"></noscript>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
@@ -31,7 +31,7 @@
   <p class="kicker">La collezione araba</p>
   <h1>Perfumes árabes, <em>escolhidos a dedo.</em></h1>
   <p class="lead">O cheiro do perfume de grife, por uma fração do preço. Dez árabes originais que o Brasil aprovou, a partir de R$ 140 (linha leve a partir de R$ 40), com ficha olfativa e compra direto na Amazon ou no Mercado Livre.</p>
-  <div class="bf" id="pv" hidden><span class="dot"></span><div><b>🎁 Presente pronto em <span id="pvc"></span>:</b> original e lacrado (comprado com nota), embrulhado com cartão e entregue em mão. Pedidos até <span id="pva"></span>, Pix na encomenda, 7 dias pra desistir com o lacre fechado.</div></div>
+  <div class="bf" id="pv" hidden><span class="dot"></span><div><b>🎁 Presente pronto em <span id="pvc"></span>:</b> original e lacrado, embrulhado com cartão e entregue em mão. Pedidos até <span id="pva"></span>, Pix na encomenda, 7 dias pra desistir com o lacre fechado. <a class="pvlink" id="pvw" href="#colecao" rel="noopener" target="_blank">Escolher o meu no WhatsApp</a></div></div>
   <div class="top3" id="top3" aria-label="Mais vendidos"></div>
   <div class="hero-cta"><a class="solid" href="#colecao">Ver os 10</a><a href="#qt">Escolher um presente</a></div>
   <ul class="trust"><li>Marcas originais dos Emirados</li><li>Na Amazon, no Mercado Livre ou em mão com Pix</li></ul>
@@ -96,7 +96,8 @@
 let AMAZON_TAG = "bellardi-20"; // reserva; o afiliados.json manda
 const NATAL_ATE = "2026-12-25";
 /* PRÉ-VENDA LOCAL: liga quando o preço do distribuidor estiver fechado (on:true). */
-const PRE_VENDA = {on:true, wa:"5537991972904", cidades:"Divinópolis e Oliveira", ate:"18/12", itens:["B0B92Y18GT","B09C8VNWBP","B0B8TQ7YRW","B00M3IFUMK","B093ZM679D"], preco:{"B0B92Y18GT":"R$ 229","B09C8VNWBP":"R$ 259","B0B8TQ7YRW":"R$ 259","B00M3IFUMK":"R$ 279","B093ZM679D":"R$ 189"}};
+/* fim = último dia de pedido (data ISO): depois dele o aviso e os botões somem sozinhos e volta a contagem do Natal. */
+const PRE_VENDA = {on:true, wa:"5537991972904", cidades:"Divinópolis e Oliveira", ate:"18/12", fim:"2026-12-18", itens:["B0B92Y18GT","B09C8VNWBP","B0B8TQ7YRW","B00M3IFUMK","B093ZM679D"], preco:{"B0B92Y18GT":"R$ 229","B09C8VNWBP":"R$ 259","B0B8TQ7YRW":"R$ 259","B00M3IFUMK":"R$ 279","B093ZM679D":"R$ 189"}};
 const REVISADO_EM = "02/12/2026";
 /* id · mk marca · n nome · ml · c público (F/M/U) · fam família · e estilos do quiz · m momento · cor/sh = ilustração própria
    s/h/b = saída/coração/fundo · fx/pj = fixação/projeção (1-5) · fxr = faixa de preço de referência · a = ASIN · v = avaliações · fba · sim = parecidos · src = fonte */
@@ -186,7 +187,9 @@ const cats = [["Tudo","Tudo"],["F","Feminino"],["M","Masculino"],["U","Unissex"]
 let cur = "Tudo", termo = "";
 const $ = id => document.getElementById(id);
 $("rev").textContent = REVISADO_EM;
-$("pv").hidden = !PRE_VENDA.on; $("pvc").textContent = PRE_VENDA.cidades; $("pva").textContent = PRE_VENDA.ate;
+if (PRE_VENDA.on && PRE_VENDA.fim && new Date() > new Date(PRE_VENDA.fim + "T23:59:59-03:00")) PRE_VENDA.on = false;
+$("pv").hidden = !PRE_VENDA.on;
+$("pvw").href = `https://wa.me/${PRE_VENDA.wa}?text=${encodeURIComponent("Oi! Vim pela Bellardi Parfum e quero um perfume como presente pronto, com entrega em mão em " + PRE_VENDA.cidades + ". Pode me ajudar a escolher?")}`; $("pvc").textContent = PRE_VENDA.cidades; $("pva").textContent = PRE_VENDA.ate;
 {const d=Math.ceil((new Date(NATAL_ATE+"T00:00:00-03:00")-new Date())/864e5);$("dias").textContent=d+(d===1?" dia":" dias");}
 $("natal").hidden = PRE_VENDA.on || !(new Date() < new Date(NATAL_ATE + "T00:00:00-03:00"));
 const pvOn = i => PRE_VENDA.on && PRE_VENDA.itens.includes(i.a);
