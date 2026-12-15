@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O Lattafa Asad lembra qual perfume?","acceptedAnswer":{"@type":"Answer","text":"Quem usa costuma comparar com o Dior Sauvage Elixir. Não é igual nem cópia, mas segue a mesma linha: Pimenta-preta, tabaco e baunilha. Marcante, bom para a noite."}},{"@type":"Question","name":"Quanto tempo dura o Lattafa Asad?","acceptedAnswer":{"@type":"Answer","text":"A fixação é alta e a projeção é alta, segundo a avaliação de quem usa (Notas da Lattafa citadas no Parfumo; fixação por relatos de usuários (8 h ou mais))."}},{"@type":"Question","name":"O Lattafa Asad é masculino ou feminino?","acceptedAnswer":{"@type":"Answer","text":"Masculino. Homem que gosta de cheiro presente, quente e com personalidade."}},{"@type":"Question","name":"Quanto custa o Lattafa Asad?","acceptedAnswer":{"@type":"Answer","text":"A faixa no varejo online em dezembro de 2026 é de R$ 215-225 pelo frasco de 100 ml EDP. Confira o preço final na loja."}}]}</script>
 <meta name="theme-color" content="#f6f1e7">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&display=swap"></noscript>
 <link rel="stylesheet" href="../../estilo.css">
 </head>
 <body>
@@ -41,7 +41,7 @@
         <div class="meter"><small>Projeção <b>Alta</b></small><div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class=""></i></div></div>
       </div>
       <div class="facts"><span><b>R$ 215-225</b> · ≈ R$ 2,15/ml</span><span class="proof">30 mil avaliações na Amazon</span></div>
-      <div class="btns"><a class="amz" data-amz href="https://www.amazon.com.br/dp/B0B8TQ7YRW?tag=bellardi-20" rel="sponsored noopener" target="_blank">Ver na Amazon</a><a href="https://meli.la/1YgwFWP" rel="sponsored noopener" target="_blank">Mercado Livre</a></div>
+      <div class="btns"><a class="pvbtn" data-fim="2026-12-18" href="https://wa.me/5537991972904?text=Oi!%20Vim%20pela%20Bellardi%20Parfum%20e%20quero%20o%20Lattafa%20Asad%20como%20presente%20pronto%20(R%24%20259)%2C%20com%20entrega%20em%20m%C3%A3o%20em%20Divin%C3%B3polis%20e%20Oliveira." rel="noopener" target="_blank">Presente pronto · R$ 259</a><a class="amz" data-amz href="https://www.amazon.com.br/dp/B0B8TQ7YRW?tag=bellardi-20" rel="sponsored noopener" target="_blank">Ver na Amazon</a><a href="https://meli.la/1YgwFWP" rel="sponsored noopener" target="_blank">Mercado Livre</a></div>
       <a class="share" href="https://wa.me/?text=Lattafa%20Asad%2C%20o%20%C3%A1rabe%20que%20lembra%20Dior%20Sauvage%20Elixir%3A%20https%3A%2F%2Fbellardiparfum.github.io%2Fperfume%2Fasad%2F" target="_blank" rel="noopener">Mandar no WhatsApp</a>
     </div>
   </div>
@@ -69,6 +69,7 @@
 </footer>
 </div>
 <script>
+document.querySelectorAll("[data-fim]").forEach(a=>{const f=a.dataset.fim;if(f&&new Date()>new Date(f+"T23:59:59-03:00"))a.remove();});
 fetch("../../afiliados.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
   const t=j&&typeof j.amazon==="string"&&/^[\w-]{3,40}$/.test(j.amazon.trim())?j.amazon.trim():"";
   if(t) document.querySelectorAll("a[data-amz]").forEach(a=>{a.href=a.href.split("?")[0]+"?tag="+encodeURIComponent(t);});

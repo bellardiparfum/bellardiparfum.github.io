@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const ROOT = path.join(__dirname, "..");
 const BASE = "https://bellardiparfum.github.io";
-const HOJE = "2026-12-08";
+const HOJE = "2026-12-11";
 const IG = "https://www.instagram.com/bellardiparfum/";
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const pick = (start, end) => { const a = html.indexOf(start); const b = html.indexOf(end, a); if (a < 0 || b < 0) throw new Error("não achei " + start); return html.slice(a, b + end.length); };
@@ -19,6 +19,7 @@ const code = [
   "return {itens, PUB, LV, esc, bottle, dots, preco};"
 ].join("\n");
 const {itens, PUB, LV, esc, bottle, dots, preco} = new Function(code)();
+const PRE_VENDA = new Function(pick("const PRE_VENDA = {", "};") + "\nreturn PRE_VENDA;")();
 const byId = Object.fromEntries(itens.map(i => [i.id, i]));
 const nome = i => i.mk + " " + i.n;
 const TAG = (JSON.parse(fs.readFileSync(path.join(ROOT, "afiliados.json"), "utf8")).amazon || "").trim();
@@ -26,9 +27,10 @@ const amz = a => "https://www.amazon.com.br/dp/" + a + (TAG ? "?tag=" + encodeUR
 const ml = i => "https://lista.mercadolivre.com.br/" + encodeURIComponent(nome(i).toLowerCase().replace(/\s+/g, "-"));
 const porMl = i => (preco(i) / parseInt(i.ml)).toFixed(2).replace(".", ",");
 const ICON = fs.readFileSync(path.join(ROOT, "index.html"), "utf8").match(/<link rel="icon"[^>]*>/)[0];
-const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">';
+const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&display=swap" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&display=swap"></noscript>';
 const LOGO = '<a class="logo" href="../../" aria-label="Bellardi Parfum, início"><span class="mono">B</span><span class="word">BELLARDI</span><span class="sub">Parfum</span></a>';
 const TAGJS = `<script>
+document.querySelectorAll("[data-fim]").forEach(a=>{const f=a.dataset.fim;if(f&&new Date()>new Date(f+"T23:59:59-03:00"))a.remove();});
 fetch("../../afiliados.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
   const t=j&&typeof j.amazon==="string"&&/^[\\w-]{3,40}$/.test(j.amazon.trim())?j.amazon.trim():"";
   if(t) document.querySelectorAll("a[data-amz]").forEach(a=>{a.href=a.href.split("?")[0]+"?tag="+encodeURIComponent(t);});
@@ -43,6 +45,13 @@ const FOOT = `<footer>
   <p>Faixa de preço = referência do varejo online em dez/2026. A ilustração do frasco é própria e não reproduz a embalagem real. As marcas citadas como comparação pertencem aos seus donos; a comparação é a opinião de quem usa, não uma cópia.</p>
 </footer>`;
 
+/* Pré-venda local: botão "Presente pronto" nos perfumes da pré-venda. Some sozinho depois de PRE_VENDA.fim. */
+function pvBtn(i) {
+  if (!PRE_VENDA.on || !PRE_VENDA.itens.includes(i.a)) return "";
+  const pr = PRE_VENDA.preco[i.a] || "";
+  const t = "Oi! Vim pela Bellardi Parfum e quero o " + nome(i) + " como presente pronto" + (pr ? " (" + pr + ")" : "") + ", com entrega em mão em " + PRE_VENDA.cidades + ".";
+  return `<a class="pvbtn" data-fim="${esc(PRE_VENDA.fim || "")}" href="https://wa.me/${PRE_VENDA.wa}?text=${encodeURIComponent(t)}" rel="noopener" target="_blank">Presente pronto${pr ? " · " + esc(pr) : ""}</a>`;
+}
 function pagina(i) {
   const n = nome(i);
   const titulo = `${n}: notas, fixação${i.lb ? " e com qual perfume parece" : " e para quem é"} · Bellardi Parfum`;
@@ -105,7 +114,7 @@ ${FONTS}
         <div class="meter"><small>Projeção <b>${LV[i.pj]}</b></small>${dots(i.pj)}</div>
       </div>
       <div class="facts"><span><b>${esc(i.fxr)}</b> · ≈ R$ ${porMl(i)}/ml</span><span class="proof">${esc(i.v)} avaliações na Amazon${i.fba ? " · enviado pela Amazon" : ""}</span></div>
-      <div class="btns"><a class="amz" data-amz href="${amz(i.a)}" rel="sponsored noopener" target="_blank">Ver na Amazon</a><a href="${i.ml_link || ml(i)}" rel="sponsored noopener" target="_blank">Mercado Livre</a></div>
+      <div class="btns">${pvBtn(i)}<a class="amz" data-amz href="${amz(i.a)}" rel="sponsored noopener" target="_blank">Ver na Amazon</a><a href="${i.ml_link || ml(i)}" rel="sponsored noopener" target="_blank">Mercado Livre</a></div>
       <a class="share" href="https://wa.me/?text=${encodeURIComponent(n + (i.lb ? ", o árabe que lembra " + i.lb : "") + ": " + url)}" target="_blank" rel="noopener">Mandar no WhatsApp</a>
     </div>
   </div>
@@ -281,7 +290,7 @@ function guia({dir, titulo, desc, kicker, h1, lead, lista, extra = "", faq = []}
       <div><a href="../perfume/${i.id}/"><b>${esc(nome(i))}</b></a><small>${esc(i.fam)} · ${PUB[i.c]} · ${esc(i.fxr)}</small>
       <p>${esc(i.w)}</p>
       <div class="meters"><div class="meter"><small>Fixação <b>${LV[i.fx]}</b></small>${dots(i.fx)}</div><div class="meter"><small>Projeção <b>${LV[i.pj]}</b></small>${dots(i.pj)}</div></div>
-      <div class="btns"><a class="amz" data-amz href="${amz(i.a)}" rel="sponsored noopener" target="_blank">Ver na Amazon</a><a href="${i.ml_link || ml(i)}" rel="sponsored noopener" target="_blank">Mercado Livre</a></div></div>
+      <div class="btns">${pvBtn(i)}<a class="amz" data-amz href="${amz(i.a)}" rel="sponsored noopener" target="_blank">Ver na Amazon</a><a href="${i.ml_link || ml(i)}" rel="sponsored noopener" target="_blank">Mercado Livre</a></div></div>
     </article>`;
   const ld = [{"@context":"https://schema.org","@type":"ItemList","name":h1.replace(/<[^>]+>/g, ""),"itemListElement":lista.map((i, k) => ({"@type":"ListItem","position":k + 1,"name":nome(i),"url":`${BASE}/perfume/${i.id}/`}))}];
   if (faq.length) ld.push({"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq.map(f => ({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a}}))});
@@ -348,7 +357,7 @@ guia({dir: "feminino", titulo: "Perfume árabe feminino: os mais vendidos, do do
   lead: "Os femininos da coleção primeiro, depois os unissex que elas mais usam. Toque no nome para ver a ficha completa.",
   lista: fem,
   faq: [{q: "Qual o perfume árabe feminino mais vendido?", a: "O Lattafa Yara, com mais de 48 mil avaliações na Amazon: orquídea, frutas e baunilha cremosa."},
-        {q: "Qual perfume árabe feminino é mais barato?", a: "O Sabah Al Ward, da Al Wataniah, na faixa de R$ 100-130: flor de laranjeira, cacau e baunilha."}]});
+        {q: "Qual perfume árabe feminino é mais barato?", a: "O Sabah Al Ward, da Al Wataniah, na faixa de " + byId.sabah.fxr + ": flor de laranjeira, cacau e baunilha."}]});
 const masc = itens.filter(i => i.c !== "F").sort((a, b) => (a.c === "M" ? 0 : 1) - (b.c === "M" ? 0 : 1) || b.fx - a.fx);
 guia({dir: "masculino", titulo: "Perfume árabe masculino: os mais vendidos, do fresco ao marcante · Bellardi Parfum",
   desc: "Asad, Club de Nuit Intense, Fakhar Black e os unissex que eles mais usam. Notas, fixação, projeção e faixa de preço de cada um.",
