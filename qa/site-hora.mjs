@@ -1,11 +1,11 @@
-// QA de hora em hora do site PUBLICADO (bellardiparfum.github.io).
+// QA de hora em hora do site PUBLICADO (parfum.bellardi.com.br).
 // Confere: páginas do sitemap respondem 200; home e guias abrem sem erro de JS;
 // o teste de 30s devolve sugestão; os 10 botões do Mercado Livre têm link de afiliado meli.la;
 // nada estoura a largura no celular. NUNCA abre link de afiliado (seria clique falso) nem compra.
 // Saída: placar N/M PASS; falhas em $OUT/falhas.md; exit 1 se algo falhar.
 import { chromium, devices } from 'playwright';
 import fs from 'node:fs';
-const BASE = (process.argv[2] || 'https://bellardiparfum.github.io/').replace(/\/?$/, '/');
+const BASE = (process.argv[2] || 'https://parfum.bellardi.com.br/').replace(/\/?$/, '/');
 const OUT = process.env.OUT || '/tmp/qa'; fs.mkdirSync(OUT, { recursive: true });
 let ok = 0, tot = 0; const falhas = [];
 const check = (nome, cond, det = '') => { tot++; if (cond) { ok++; console.log('PASS', nome); } else { falhas.push(`- ${nome}${det ? ': ' + det : ''}`); console.log('FAIL', nome, det); } };
