@@ -36,9 +36,9 @@ jobs:
         env:
           OUT: ${{ runner.temp }}/qa
         run: |
-          node qa/site-hora.mjs "https://bellardiparfum.github.io/" && exit 0
+          node qa/site-hora.mjs "https://parfum.bellardi.com.br/" && exit 0
           echo "Falhou 1x: nova tentativa em 3 min"; sleep 180
-          node qa/site-hora.mjs "https://bellardiparfum.github.io/"
+          node qa/site-hora.mjs "https://parfum.bellardi.com.br/"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

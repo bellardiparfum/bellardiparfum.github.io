@@ -3,7 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 const ROOT = path.join(__dirname, "..");
-const BASE = "https://bellardiparfum.github.io";
+const BASE = "https://parfum.bellardi.com.br";
 const HOJE = "2026-12-11";
 const IG = "https://www.instagram.com/bellardiparfum/";
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
