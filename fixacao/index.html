@@ -43,7 +43,7 @@
       <div><a href="../perfume/khamrah/"><b>Lattafa Khamrah</b></a><small>Doce especiado · Unissex · R$ 195-230</small>
       <p>Canela, tâmara e baunilha. Doce e quente, o mais famoso da leva árabe.</p>
       <div class="meters"><div class="meter"><small>Fixação <b>Muito alta</b></small><div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div></div><div class="meter"><small>Projeção <b>Alta</b></small><div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class=""></i></div></div></div>
-      <div class="btns"><a class="pvbtn" data-fim="2026-12-22" href="https://wa.me/5537991972904?text=Oi!%20Vim%20pela%20Bellardi%20Parfum%20e%20quero%20o%20Lattafa%20Khamrah%20como%20presente%20pronto%20(R%24%20229)%2C%20com%20entrega%20em%20m%C3%A3o%20em%20Divin%C3%B3polis%20e%20Oliveira." rel="noopener" target="_blank">Presente pronto · R$ 229</a><a class="amz" data-amz href="https://www.amazon.com.br/dp/B0B92Y18GT?tag=bellardi-20" rel="sponsored noopener" target="_blank">Ver na Amazon</a><a href="https://meli.la/15vbCDa" rel="sponsored noopener" target="_blank">Mercado Livre</a></div></div>
+      <div class="btns"><a class="pvbtn" data-fim="2026-12-22" data-desde="2026-12-19" data-txt="Presente pronto · R$ 249" data-href="https://wa.me/5537991972904?text=Oi!%20Vim%20pela%20Bellardi%20Parfum%20e%20quero%20o%20Lattafa%20Khamrah%20como%20presente%20pronto%20(R%24%20249)%2C%20com%20entrega%20em%20m%C3%A3o%20em%20Divin%C3%B3polis%20e%20Oliveira." href="https://wa.me/5537991972904?text=Oi!%20Vim%20pela%20Bellardi%20Parfum%20e%20quero%20o%20Lattafa%20Khamrah%20como%20presente%20pronto%20(R%24%20229)%2C%20com%20entrega%20em%20m%C3%A3o%20em%20Divin%C3%B3polis%20e%20Oliveira." rel="noopener" target="_blank">Presente pronto · R$ 229</a><a class="amz" data-amz href="https://www.amazon.com.br/dp/B0B92Y18GT?tag=bellardi-20" rel="sponsored noopener" target="_blank">Ver na Amazon</a><a href="https://meli.la/15vbCDa" rel="sponsored noopener" target="_blank">Mercado Livre</a></div></div>
     </article>
     <article class="rk" id="cdni">
       <span class="pos">3</span>
@@ -118,6 +118,7 @@
 </div>
 <script>
 document.querySelectorAll("[data-fim]").forEach(a=>{const f=a.dataset.fim;if(f&&new Date()>new Date(f+"T23:59:59-03:00"))a.remove();});
+document.querySelectorAll("[data-desde]").forEach(a=>{if(new Date()>=new Date(a.dataset.desde+"T00:00:00-03:00")){if(a.dataset.txt)a.textContent=a.dataset.txt;if(a.dataset.href)a.href=a.dataset.href;}});
 fetch("../afiliados.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
   const t=j&&typeof j.amazon==="string"&&/^[\w-]{3,40}$/.test(j.amazon.trim())?j.amazon.trim():"";
   if(t) document.querySelectorAll("a[data-amz]").forEach(a=>{a.href=a.href.split("?")[0]+"?tag="+encodeURIComponent(t);});

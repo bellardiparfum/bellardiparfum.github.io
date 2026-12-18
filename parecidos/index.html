@@ -79,6 +79,7 @@
 </div>
 <script>
 document.querySelectorAll("[data-fim]").forEach(a=>{const f=a.dataset.fim;if(f&&new Date()>new Date(f+"T23:59:59-03:00"))a.remove();});
+document.querySelectorAll("[data-desde]").forEach(a=>{if(new Date()>=new Date(a.dataset.desde+"T00:00:00-03:00")){if(a.dataset.txt)a.textContent=a.dataset.txt;if(a.dataset.href)a.href=a.dataset.href;}});
 fetch("../afiliados.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
   const t=j&&typeof j.amazon==="string"&&/^[\w-]{3,40}$/.test(j.amazon.trim())?j.amazon.trim():"";
   if(t) document.querySelectorAll("a[data-amz]").forEach(a=>{a.href=a.href.split("?")[0]+"?tag="+encodeURIComponent(t);});
