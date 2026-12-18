@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const ROOT = path.join(__dirname, "..");
 const BASE = "https://bellardiparfum.github.io";
-const HOJE = "2026-12-11";
+const HOJE = "2026-12-18";
 const IG = "https://www.instagram.com/bellardiparfum/";
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const pick = (start, end) => { const a = html.indexOf(start); const b = html.indexOf(end, a); if (a < 0 || b < 0) throw new Error("não achei " + start); return html.slice(a, b + end.length); };
@@ -31,6 +31,7 @@ const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link 
 const LOGO = '<a class="logo" href="../../" aria-label="Bellardi Parfum, início"><span class="mono">B</span><span class="word">BELLARDI</span><span class="sub">Parfum</span></a>';
 const TAGJS = `<script>
 document.querySelectorAll("[data-fim]").forEach(a=>{const f=a.dataset.fim;if(f&&new Date()>new Date(f+"T23:59:59-03:00"))a.remove();});
+document.querySelectorAll("[data-desde]").forEach(a=>{if(new Date()>=new Date(a.dataset.desde+"T00:00:00-03:00")){if(a.dataset.txt)a.textContent=a.dataset.txt;if(a.dataset.href)a.href=a.dataset.href;}});
 fetch("../../afiliados.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
   const t=j&&typeof j.amazon==="string"&&/^[\\w-]{3,40}$/.test(j.amazon.trim())?j.amazon.trim():"";
   if(t) document.querySelectorAll("a[data-amz]").forEach(a=>{a.href=a.href.split("?")[0]+"?tag="+encodeURIComponent(t);});
@@ -50,7 +51,10 @@ function pvBtn(i) {
   if (!PRE_VENDA.on || !PRE_VENDA.itens.includes(i.a)) return "";
   const pr = PRE_VENDA.preco[i.a] || "";
   const t = "Oi! Vim pela Bellardi Parfum e quero o " + nome(i) + " como presente pronto" + (pr ? " (" + pr + ")" : "") + ", com entrega em mão em " + PRE_VENDA.cidades + ".";
-  return `<a class="pvbtn" data-fim="${esc(PRE_VENDA.fim || "")}" href="https://wa.me/${PRE_VENDA.wa}?text=${encodeURIComponent(t)}" rel="noopener" target="_blank">Presente pronto${pr ? " · " + esc(pr) : ""}</a>`;
+  const href = p => `https://wa.me/${PRE_VENDA.wa}?text=${encodeURIComponent("Oi! Vim pela Bellardi Parfum e quero o " + nome(i) + " como presente pronto" + (p ? " (" + p + ")" : "") + ", com entrega em mão em " + PRE_VENDA.cidades + ".")}`;
+  const novo = PRE_VENDA.muda && PRE_VENDA.muda.preco[i.a];
+  const troca = novo ? ` data-desde="${esc(PRE_VENDA.muda.desde)}" data-txt="${esc("Presente pronto · " + novo)}" data-href="${esc(href(novo))}"` : "";
+  return `<a class="pvbtn" data-fim="${esc(PRE_VENDA.fim || "")}"${troca} href="${href(pr)}" rel="noopener" target="_blank">Presente pronto${pr ? " · " + esc(pr) : ""}</a>`;
 }
 function pagina(i) {
   const n = nome(i);

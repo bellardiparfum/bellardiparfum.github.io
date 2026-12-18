@@ -97,7 +97,7 @@ let AMAZON_TAG = "bellardi-20"; // reserva; o afiliados.json manda
 const NATAL_ATE = "2026-12-25";
 /* PRÉ-VENDA LOCAL: liga quando o preço do distribuidor estiver fechado (on:true). */
 /* fim = último dia de pedido (data ISO): depois dele o aviso e os botões somem sozinhos e volta a contagem do Natal. */
-const PRE_VENDA = {on:true, wa:"5537991972904", cidades:"Divinópolis e Oliveira", ate:"18/12", fim:"2026-12-18", itens:["B0B92Y18GT","B09C8VNWBP","B0B8TQ7YRW","B00M3IFUMK","B093ZM679D"], preco:{"B0B92Y18GT":"R$ 229","B09C8VNWBP":"R$ 259","B0B8TQ7YRW":"R$ 259","B00M3IFUMK":"R$ 279","B093ZM679D":"R$ 189"}};
+const PRE_VENDA = {on:true, wa:"5537991972904", cidades:"Divinópolis e Oliveira", ate:"22/12", fim:"2026-12-22", itens:["B0B92Y18GT","B09C8VNWBP","B0B8TQ7YRW","B00M3IFUMK","B093ZM679D"], preco:{"B0B92Y18GT":"R$ 229","B09C8VNWBP":"R$ 259","B0B8TQ7YRW":"R$ 259","B00M3IFUMK":"R$ 279","B093ZM679D":"R$ 189"}, muda:{desde:"2026-12-19", preco:{"B0B92Y18GT":"R$ 249"}}};
 const REVISADO_EM = "02/12/2026";
 /* id · mk marca · n nome · ml · c público (F/M/U) · fam família · e estilos do quiz · m momento · cor/sh = ilustração própria
    s/h/b = saída/coração/fundo · fx/pj = fixação/projeção (1-5) · fxr = faixa de preço de referência · a = ASIN · v = avaliações · fba · sim = parecidos · src = fonte */
@@ -187,6 +187,8 @@ const cats = [["Tudo","Tudo"],["F","Feminino"],["M","Masculino"],["U","Unissex"]
 let cur = "Tudo", termo = "";
 const $ = id => document.getElementById(id);
 $("rev").textContent = REVISADO_EM;
+/* muda = preço novo a partir de uma data (00h de Brasília): troca sozinho, sem novo deploy. */
+if (PRE_VENDA.muda && new Date() >= new Date(PRE_VENDA.muda.desde + "T00:00:00-03:00")) Object.assign(PRE_VENDA.preco, PRE_VENDA.muda.preco);
 if (PRE_VENDA.on && PRE_VENDA.fim && new Date() > new Date(PRE_VENDA.fim + "T23:59:59-03:00")) PRE_VENDA.on = false;
 $("pv").hidden = !PRE_VENDA.on;
 $("pvw").href = `https://wa.me/${PRE_VENDA.wa}?text=${encodeURIComponent("Oi! Vim pela Bellardi Parfum e quero um perfume como presente pronto, com entrega em mão em " + PRE_VENDA.cidades + ". Pode me ajudar a escolher?")}`; $("pvc").textContent = PRE_VENDA.cidades; $("pva").textContent = PRE_VENDA.ate;
