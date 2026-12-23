@@ -1,0 +1,54 @@
+# Robô de melhorias do site da Bellardi Parfum: toda segunda, 9h (Brasília), mede o site no ar
+# com o Lighthouse (celular) e checagens próprias, e atualiza UMA issue "Ideias de melhoria do site".
+# Só sugere: não muda o site, não abre links de loja nem WhatsApp, não compra. Repo público = Actions grátis.
+name: "Melhorias: ideias da semana"
+on:
+  schedule:
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: melhorias-semana
+  cancel-in-progress: false
+jobs:
+  ideias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OUT: ${{ github.workspace }}/../qa-out
+      SITE: https://bellardiparfum.github.io/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Lighthouse no celular (home, Fakhar, presente)
+        continue-on-error: true
+        run: |
+          mkdir -p "$OUT"
+          for p in "" "perfume/fakhar/" "presente/"; do
+            n=$(echo "${p:-home}" | tr '/' '-' | sed 's/-$//')
+            npx -y lighthouse@12 "$SITE$p" --quiet --form-factor=mobile \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --chrome-flags="--headless=new --no-sandbox" \
+              --output=json --output-path="$OUT/lh-$n.json" || echo "Lighthouse falhou em $p"
+          done
+      - name: Montar as ideias
+        run: node qa/melhorias.mjs "$SITE"
+      - name: Atualizar a issue de ideias
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          printf '%s\n\nRelatório completo: %s\n' "$(cat "$OUT/melhorias.md")" "$RUN_URL" > corpo.md
+          T="Ideias de melhoria do site"
+          N=$(gh api "repos/${{ github.repository }}/issues?state=open&per_page=100" --jq ".[] | select(.title==\"$T\") | .number" | head -1)
+          if [ -z "$N" ]; then
+            gh api "repos/${{ github.repository }}/issues" -f title="$T" -F body=@corpo.md --jq .html_url
+          else
+            gh api -X PATCH "repos/${{ github.repository }}/issues/$N" -F body=@corpo.md --jq .html_url
+          fi
