@@ -297,3 +297,4 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
  .rv.in{opacity:1;transform:none}
 }
 @media (prefers-reduced-motion:reduce){.item:hover .stage svg{transform:none}.stage::after{display:none}}
+.atalhos a{padding-right:34px}
