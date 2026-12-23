@@ -105,6 +105,8 @@ const NATAL_ATE = "2026-12-25";
 /* PRÉ-VENDA LOCAL: liga quando o preço do distribuidor estiver fechado (on:true). */
 /* fim = último dia de pedido (data ISO): depois dele o aviso e os botões somem sozinhos e volta a contagem do Natal. */
 const PRE_VENDA = {on:true, wa:"5537991972904", cidades:"Divinópolis e Oliveira", ate:"18/12", fim:"2026-12-18", itens:["B0B92Y18GT","B09C8VNWBP","B0B8TQ7YRW","B00M3IFUMK","B093ZM679D"], preco:{"B0B92Y18GT":"R$ 229","B09C8VNWBP":"R$ 259","B0B8TQ7YRW":"R$ 259","B00M3IFUMK":"R$ 279","B093ZM679D":"R$ 189"}};
+/* Encomenda direta com a Bellardi (WhatsApp). Para trocar o preço, mude o valor; para tirar, apague a linha do perfume. */
+const ENCOMENDA = {wa:"5537991972904", cidades:"Divinópolis e Oliveira", preco:{"fakhar":"R$ 235"}};
 const REVISADO_EM = "02/12/2026";
 /* id · mk marca · n nome · ml · c público (F/M/U) · fam família · e estilos do quiz · m momento · cor/sh = ilustração própria
    s/h/b = saída/coração/fundo · fx/pj = fixação/projeção (1-5) · fxr = faixa de preço de referência · a = ASIN · v = avaliações · fba · sim = parecidos · src = fonte */
@@ -205,6 +207,10 @@ function pvHref(i){ const pr = PRE_VENDA.preco[i.a] || "";
   return `https://wa.me/${PRE_VENDA.wa}?text=${encodeURIComponent(t)}`; }
 function pv(i){ if(!pvOn(i)) return ""; const pr = PRE_VENDA.preco[i.a] || "";
   return `<a class="amz" style="background:var(--ok);border-color:var(--ok);color:var(--ok-ink)" href="${pvHref(i)}" rel="noopener" target="_blank">Presente pronto${pr ? " · " + pr : ""}</a>`; }
+const encPr = i => ENCOMENDA.preco[i.id] || "";
+function encHref(i){ return `https://wa.me/${ENCOMENDA.wa}?text=${encodeURIComponent("Oi! Vim pela Bellardi Parfum e quero encomendar o " + nome(i) + " " + i.ml + " (" + encPr(i) + "), com entrega em mão. Pode me passar o prazo?")}`; }
+function enc(i){ if(!encPr(i)) return "";
+  return `<div class="enc"><a class="encbtn" href="${encHref(i)}" rel="noopener" target="_blank">Encomendar com a Bellardi · ${esc(encPr(i))}</a><p>Original e lacrado, entregue em mão em ${esc(ENCOMENDA.cidades)}. Pagamento por Pix e prazo combinado no WhatsApp. Prefere comprar você mesmo? Nas lojas online ele sai por ${esc(i.fxr)}, pelos botões abaixo.</p></div>`; }
 function btn(href, cls, label){ return href ? `<a class="${cls}" href="${esc(href)}" rel="sponsored noopener" target="_blank">${label}</a>` : ""; }
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 function card(i){
@@ -230,7 +236,7 @@ function card(i){
          <p class="src">Fonte das notas: ${esc(i.src)}.</p>
        </details>
        <a class="mais" href="perfume/${i.id}/">Página completa do ${esc(i.n)} →</a>
-       <div class="btns">${pv(i)}${btn(amz(i.a),pvOn(i)?"":"amz","Ver na Amazon")}${btn(i.ml_link || busca(nome(i)),"","Mercado Livre")}${btn(i.mg,"","Magalu")}</div>
+       ${enc(i)}<div class="btns">${pv(i)}${btn(amz(i.a),pvOn(i)||encPr(i)?"":"amz",encPr(i)?"Comprar na Amazon":"Ver na Amazon")}${btn(i.ml_link || busca(nome(i)),"","Mercado Livre")}${btn(i.mg,"","Magalu")}</div>
      </div>
    </article>`;
 }
