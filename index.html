@@ -28,7 +28,22 @@
 <header>
 <a class="logo" href="./" aria-label="Bellardi Parfum, início"><span class="mono">B</span><span class="word">BELLARDI</span><span class="sub">Parfum</span></a>
   <div class="rule"></div>
-  <p class="kicker">La collezione araba</p>
+  <section class="vitrine" aria-label="Bellardi Parfum">
+    <picture class="vit-img">
+      <source media="(max-width:700px)" srcset="img/abertura-cel.webp" type="image/webp">
+      <source media="(max-width:700px)" srcset="img/abertura-cel.jpg">
+      <source srcset="img/abertura-960.webp 960w, img/abertura-1600.webp 1600w" sizes="(max-width:1100px) 100vw, 1100px" type="image/webp">
+      <img src="img/abertura-1600.jpg" srcset="img/abertura-960.jpg 960w, img/abertura-1600.jpg 1600w" sizes="(max-width:1100px) 100vw, 1100px" width="1600" height="900" alt="" fetchpriority="high" decoding="async">
+    </picture>
+    <i class="vit-fumo" aria-hidden="true"></i><i class="vit-luz" aria-hidden="true"></i>
+    <div class="vit-tx">
+      <p class="kicker">La collezione araba</p>
+      <p class="vit-h">Mais que um perfume.<em>Uma assinatura.</em></p>
+      <p class="vit-s">Dez árabes originais, escolhidos a dedo, com a ficha olfativa de cada um.</p>
+      <div class="vit-cta"><a class="vit-go" href="#qt">Descobrir o meu</a><a class="vit-ghost" href="#colecao">Ver a coleção</a></div>
+    </div>
+    <small class="vit-nota">Imagem ilustrativa criada por IA. Não é o frasco de nenhum perfume da coleção.</small>
+  </section>
   <section class="cena" id="cena" aria-label="Abertura: o frasco se abre e mostra as notas do perfume">
     <div class="cena-fundo" aria-hidden="true"><i class="fumo f1"></i><i class="fumo f2"></i><i class="fumo f3"></i>
       <svg class="rochas" viewBox="0 0 400 80" preserveAspectRatio="none"><path d="M0 80V52l38-18 26 12 30-26 34 20 22-8 30 24 40-30 30 18 26-10 34 22 30-16 40 26 40-8V80z" fill="#0c0b10"/><path d="M0 80V64l50-10 40 10 60-14 50 12 70-16 60 14 70-8V80z" fill="#07070b"/></svg></div>
@@ -358,5 +373,6 @@ fetch("afiliados.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
   if(j && typeof j.amazon==="string" && /^[\w-]{3,40}$/.test(j.amazon.trim())){AMAZON_TAG=j.amazon.trim();draw();drawLeves();}
 }).catch(()=>{});
 </script>
+<script>(()=>{const v=document.querySelector(".vitrine");if(v&&"IntersectionObserver"in window)new IntersectionObserver(e=>e.forEach(x=>v.classList.toggle("fora",!x.isIntersecting))).observe(v);})();</script>
 </body>
 </html>

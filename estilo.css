@@ -351,3 +351,40 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .indicado a{color:var(--gold-tx);font-size:13.5px}
 .stage .selo{position:absolute;right:12px;top:44px;background:linear-gradient(135deg,#f3dca0,#c9a04f);color:#0b0a0e;border:0}
 .res .indic-go{display:flex;width:100%;justify-content:center;background:var(--btn);color:var(--btn-tx);border:0;border-radius:999px;padding:12px 22px;font-weight:600;box-shadow:0 8px 30px -10px rgba(216,180,106,.6)}
+
+/* Vitrine de abertura: foto de IA no estilo campanha, com zoom lento, fumaça e brilho. Só transform e opacity. */
+.vitrine{position:relative;max-width:1100px;margin:18px auto 8px;border-radius:24px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;isolation:isolate;background:#050407}
+.vit-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;transform-origin:62% 55%}
+.vitrine::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,4,7,.92) 0%,rgba(5,4,7,.55) 34%,transparent 58%),linear-gradient(0deg,rgba(5,4,7,.7),transparent 30%);pointer-events:none}
+.vit-fumo{position:absolute;z-index:2;inset:-20%;background:radial-gradient(40% 30% at 30% 70%,rgba(255,236,200,.10),transparent 70%),radial-gradient(35% 25% at 70% 30%,rgba(255,220,170,.08),transparent 70%);pointer-events:none}
+.vit-luz{position:absolute;z-index:2;left:58%;top:28%;width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,230,170,.35),transparent 65%);mix-blend-mode:screen;pointer-events:none}
+.vit-tx{position:absolute;z-index:3;left:6%;top:50%;transform:translateY(-50%);max-width:44%;text-align:left}
+.vit-tx .kicker{margin:0 0 14px;text-align:left}
+.vit-h{font:500 clamp(34px,5.2vw,62px)/1.02 var(--serif);margin:0;color:var(--ink)}
+.vit-h em{display:block;color:var(--gold-tx)}
+.vit-s{color:var(--muted);margin:16px 0 22px;font-size:15px;max-width:34ch}
+.vit-cta{display:flex;gap:10px;flex-wrap:wrap}
+.vit-go{background:var(--btn);color:var(--btn-tx);text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.04em;padding:12px 20px;border-radius:999px}
+.vit-ghost{color:var(--ink);text-decoration:none;font-size:14px;padding:11px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);backdrop-filter:var(--glass)}
+.vit-nota{position:absolute;z-index:3;right:14px;bottom:10px;font-size:10.5px;color:rgba(239,233,221,.55);max-width:60%;text-align:right}
+@media (prefers-reduced-motion:no-preference){
+  .vit-img img{animation:vitZoom 18s ease-out both}
+  .vit-fumo{animation:vitFumo 14s ease-in-out infinite alternate}
+  .vit-luz{animation:vitLuz 5s ease-in-out infinite alternate}
+  .vit-tx>*{animation:vitSobe .9s cubic-bezier(.2,.7,.2,1) both}
+  .vit-tx>:nth-child(2){animation-delay:.12s}.vit-tx>:nth-child(3){animation-delay:.24s}.vit-tx>:nth-child(4){animation-delay:.36s}
+  .vitrine.fora *{animation-play-state:paused}
+}
+@keyframes vitZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
+@keyframes vitFumo{from{transform:translate3d(-4%,2%,0)}to{transform:translate3d(4%,-3%,0)}}
+@keyframes vitLuz{from{opacity:.35;transform:scale(.9)}to{opacity:.85;transform:scale(1.08)}}
+@keyframes vitSobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:700px){
+  .vitrine{aspect-ratio:4/5;margin:14px 12px 8px;border-radius:20px}
+  .vit-img img{object-position:50% 40%}
+  .vitrine::after{background:linear-gradient(0deg,rgba(5,4,7,.96) 0%,rgba(5,4,7,.75) 32%,transparent 62%)}
+  .vit-tx{left:20px;right:20px;top:auto;bottom:34px;transform:none;max-width:none}
+  .vit-luz{left:40%;top:18%;width:40%}
+  .vit-s{margin:10px 0 16px;font-size:14px}
+  .vit-nota{left:20px;right:20px;bottom:10px;max-width:none;text-align:left}
+}
