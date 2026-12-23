@@ -90,7 +90,7 @@ function pagina(i) {
 ${ICON}
 <link rel="canonical" href="${url}">
 ${ld.map(x => `<script type="application/ld+json">${JSON.stringify(x)}</script>`).join("\n")}
-<meta name="theme-color" content="#f6f1e7">
+<meta name="theme-color" content="#07070b">
 ${FONTS}
 <link rel="stylesheet" href="../../estilo.css">
 </head>
@@ -180,7 +180,7 @@ console.log("geradas", itens.length, "páginas");
 ${ICON}
 <link rel="canonical" href="${url}">
 <script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq.map(f => ({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a}}))})}</script>
-<meta name="theme-color" content="#f6f1e7">
+<meta name="theme-color" content="#07070b">
 ${FONTS}
 <link rel="stylesheet" href="../estilo.css">
 </head>
@@ -254,7 +254,7 @@ ${TAGJS.replace("../../afiliados.json", "../afiliados.json")}
 <meta name="twitter:card" content="summary_large_image">
 ${ICON}
 <link rel="canonical" href="${url}">
-<meta name="theme-color" content="#f6f1e7">
+<meta name="theme-color" content="#07070b">
 ${FONTS}
 <link rel="stylesheet" href="../estilo.css">
 </head>
@@ -310,7 +310,7 @@ function guia({dir, titulo, desc, kicker, h1, lead, lista, extra = "", faq = []}
 ${ICON}
 <link rel="canonical" href="${url}">
 ${ld.map(x => `<script type="application/ld+json">${JSON.stringify(x)}</script>`).join("\n")}
-<meta name="theme-color" content="#f6f1e7">
+<meta name="theme-color" content="#07070b">
 ${FONTS}
 <link rel="stylesheet" href="../estilo.css">
 <style>.rk{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.rk .pos{font:500 34px/1 var(--serif);color:var(--gold-tx);min-width:30px}.rk b{font:600 22px/1.2 var(--serif)}.rk small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}.rk p{margin:8px 0}.rk .meters{display:flex;gap:22px;margin:6px 0 10px}.rk a{text-decoration:none}.rk .btns{display:flex;gap:8px;flex-wrap:wrap}.rk .btns a{border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center;font-size:14px}.rk .btns a.amz{background:var(--btn);color:var(--btn-tx);border-color:var(--btn)}</style>
