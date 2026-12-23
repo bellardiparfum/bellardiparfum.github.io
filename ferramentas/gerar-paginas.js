@@ -97,18 +97,19 @@ function pagina(i) {
 ${ICON}
 <link rel="canonical" href="${url}">
 ${ld.map(x => `<script type="application/ld+json">${JSON.stringify(x)}</script>`).join("\n")}
-<meta name="theme-color" content="#f6f1e7">
+<meta name="theme-color" content="#07070b">
 ${FONTS}
 <link rel="stylesheet" href="../../estilo.css">
 </head>
 <body>
-<div class="topline">Curadoria <b>Bellardi</b> · Divinópolis · MG</div>
+<div class="topline"><span class="tl-x">Originais dos Emirados</span><span>Curadoria <b>Bellardi</b> · Divinópolis · MG</span><span class="tl-x">Ficha olfativa em cada perfume</span></div>
 <div class="wrap prod">
 <header>
   ${LOGO}
   <nav class="crumb" aria-label="Você está em"><a href="../../">Coleção</a> / <span>${esc(i.n)}</span></nav>
 </header>
 <main>
+  <div class="indicado" id="indicado" hidden></div>
   <div class="hero-prod">
     <div class="stage" style="--glow:${i.cor}55">${bottle(i)}<span class="tag fam">${esc(i.fam)}</span><span class="tag pub">${PUB[i.c]}</span><span class="ilu">Imagem ilustrativa</span><a class="real" data-amz href="${amz(i.a)}" rel="sponsored noopener" target="_blank">Ver foto real ↗</a></div>
     <div class="info">
@@ -142,6 +143,23 @@ ${FONTS}
 ${FOOT}
 </div>
 ${TAGJS}
+<script>
+/* Vindo do questionário: mostra por que este perfume foi indicado. As respostas ficam só no endereço da página; nada é guardado. */
+(function(){
+  const r = Object.fromEntries(new URLSearchParams(location.search)); if (!r.e) return;
+  const EU = ${JSON.stringify({e:i.e, m:i.m, s:i.s, h:i.h, b:i.b})};
+  const NOTA = {baunilha:/baunilha|fava-tonka|praliné|benjoim/, especiarias:/canela|cardamomo|pimenta|noz-moscada|açafrão|gengibre/, cafe:/café/, flores:/rosa|jasmim|flor|orquídea|tuberosa|gardênia|lavanda|gerânio|heliotrópio/, frutas:/frut|maçã|abacaxi|morango|groselha|tâmara|tangerina/, madeiras:/oud|madeira|cedro|sândalo|vetiver|patchouli|couro|bétula/, citricos:/limão|bergamota|tangerina/};
+  const p = [];
+  if (EU.e.includes(r.e)) p.push("é do estilo " + r.e);
+  if (NOTA[r.n]) for (const [k,onde] of [["s","na saída"],["h","no coração"],["b","no fundo"]]) { const hit = EU[k].split(", ").find(x => NOTA[r.n].test(x)); if (hit) { p.push("tem " + hit + " " + onde); break; } }
+  if (r.m && EU.m.includes(r.m)) p.push(r.m === "dia" ? "vai bem de dia e no trabalho" : "brilha à noite");
+  if (r.o && /^[0-9]+$/.test(r.o) && +r.o < 999) p.push("cabe em até R$ " + r.o);
+  const el = document.getElementById("indicado"), sm = document.createElement("small"), t = document.createElement("p"), a = document.createElement("a");
+  sm.textContent = "Indicado pra você"; t.textContent = p.length ? "Você pediu e ele " + p.join(", ").replace(/, ([^,]*)$/, " e $1") + "." : "Combina com o que você respondeu.";
+  a.href = "../../#qt"; a.textContent = "Refazer ou ver outras opções";
+  el.append(sm, t, a); el.hidden = false;
+})();
+</script>
 </body>
 </html>
 `;
@@ -187,12 +205,12 @@ console.log("geradas", itens.length, "páginas");
 ${ICON}
 <link rel="canonical" href="${url}">
 <script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq.map(f => ({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a}}))})}</script>
-<meta name="theme-color" content="#f6f1e7">
+<meta name="theme-color" content="#07070b">
 ${FONTS}
 <link rel="stylesheet" href="../estilo.css">
 </head>
 <body>
-<div class="topline">Curadoria <b>Bellardi</b> · Divinópolis · MG</div>
+<div class="topline"><span class="tl-x">Originais dos Emirados</span><span>Curadoria <b>Bellardi</b> · Divinópolis · MG</span><span class="tl-x">Ficha olfativa em cada perfume</span></div>
 <div class="wrap guide guia">
 <header>
   ${LOGO.replace('href="../../"', 'href="../"')}
@@ -261,12 +279,12 @@ ${TAGJS.replace("../../afiliados.json", "../afiliados.json")}
 <meta name="twitter:card" content="summary_large_image">
 ${ICON}
 <link rel="canonical" href="${url}">
-<meta name="theme-color" content="#f6f1e7">
+<meta name="theme-color" content="#07070b">
 ${FONTS}
 <link rel="stylesheet" href="../estilo.css">
 </head>
 <body>
-<div class="topline">Curadoria <b>Bellardi</b> · Divinópolis · MG</div>
+<div class="topline"><span class="tl-x">Originais dos Emirados</span><span>Curadoria <b>Bellardi</b> · Divinópolis · MG</span><span class="tl-x">Ficha olfativa em cada perfume</span></div>
 <div class="wrap guide guia">
 <header>
   ${LOGO.replace('href="../../"', 'href="../"')}
@@ -317,13 +335,13 @@ function guia({dir, titulo, desc, kicker, h1, lead, lista, extra = "", faq = []}
 ${ICON}
 <link rel="canonical" href="${url}">
 ${ld.map(x => `<script type="application/ld+json">${JSON.stringify(x)}</script>`).join("\n")}
-<meta name="theme-color" content="#f6f1e7">
+<meta name="theme-color" content="#07070b">
 ${FONTS}
 <link rel="stylesheet" href="../estilo.css">
 <style>.rk{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.rk .pos{font:500 34px/1 var(--serif);color:var(--gold-tx);min-width:30px}.rk b{font:600 22px/1.2 var(--serif)}.rk small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}.rk p{margin:8px 0}.rk .meters{display:flex;gap:22px;margin:6px 0 10px}.rk a{text-decoration:none}.rk .btns{display:flex;gap:8px;flex-wrap:wrap}.rk .btns a{border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center;font-size:14px}.rk .btns a.amz{background:var(--btn);color:var(--btn-tx);border-color:var(--btn)}</style>
 </head>
 <body>
-<div class="topline">Curadoria <b>Bellardi</b> · Divinópolis · MG</div>
+<div class="topline"><span class="tl-x">Originais dos Emirados</span><span>Curadoria <b>Bellardi</b> · Divinópolis · MG</span><span class="tl-x">Ficha olfativa em cada perfume</span></div>
 <div class="wrap guide guia">
 <header>
   ${LOGO.replace('href="../../"', 'href="../"')}
