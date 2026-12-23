@@ -350,3 +350,4 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .indicado p{margin:4px 0 6px;font-size:15px}
 .indicado a{color:var(--gold-tx);font-size:13.5px}
 .stage .selo{position:absolute;right:12px;top:44px;background:linear-gradient(135deg,#f3dca0,#c9a04f);color:#0b0a0e;border:0}
+.res .indic-go{display:flex;width:100%;justify-content:center;background:var(--btn);color:var(--btn-tx);border:0;border-radius:999px;padding:12px 22px;font-weight:600;box-shadow:0 8px 30px -10px rgba(216,180,106,.6)}
