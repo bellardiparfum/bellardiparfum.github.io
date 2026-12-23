@@ -50,7 +50,7 @@ const FOOT = `<footer>
 function encBloco(i) {
   const pr = ENCOMENDA.preco[i.id]; if (!pr) return "";
   const t = "Oi! Vim pela Bellardi Parfum e quero encomendar o " + nome(i) + " " + i.ml + " (" + pr + "), com entrega em mão. Pode me passar o prazo?";
-  return `<div class="enc"><a class="encbtn" href="https://wa.me/${ENCOMENDA.wa}?text=${encodeURIComponent(t)}" rel="noopener" target="_blank">Encomendar com a Bellardi · ${esc(pr)}</a><p>Original e lacrado, entregue em mão em ${esc(ENCOMENDA.cidades)}. Pagamento por Pix e prazo combinado no WhatsApp. Prefere comprar você mesmo? Nas lojas online ele sai por ${esc(i.fxr)}, pelos botões abaixo.</p></div>`;
+  return `<div class="enc"><a class="encbtn" href="https://wa.me/${ENCOMENDA.wa}?text=${encodeURIComponent(t)}" rel="noopener" target="_blank">Encomendar com a Bellardi · ${esc(pr)}</a><p>Original e lacrado, entregue em mão em ${esc(ENCOMENDA.cidades)}. Pagamento por Pix e prazo combinado no WhatsApp. Prefere comprar você mesmo? Ele também está nas lojas online, pelos botões abaixo.</p></div>`;
 }
 /* Pré-venda local: botão "Presente pronto" nos perfumes da pré-venda. Some sozinho depois de PRE_VENDA.fim. */
 function pvBtn(i) {
@@ -61,17 +61,18 @@ function pvBtn(i) {
 }
 function pagina(i) {
   const n = nome(i);
+  const encPr = ENCOMENDA.preco[i.id]; // com encomenda direta, a página não mostra a faixa das lojas
   const titulo = `${n}: notas, fixação${i.lb ? " e com qual perfume parece" : " e para quem é"} · Bellardi Parfum`;
-  const desc = `${i.w} Pirâmide olfativa, fixação ${LV[i.fx].toLowerCase()}, projeção ${LV[i.pj].toLowerCase()}, para quem é e faixa de preço (${i.fxr}).`;
+  const desc = `${i.w} Pirâmide olfativa, fixação ${LV[i.fx].toLowerCase()}, projeção ${LV[i.pj].toLowerCase()}, para quem é e ${encPr ? `encomenda com a Bellardi por ${encPr}, entregue em mão em ${ENCOMENDA.cidades}` : `faixa de preço (${i.fxr})`}.`;
   const url = `${BASE}/perfume/${i.id}/`;
-  const vale = `Vale para quem procura ${i.fam.toLowerCase()} com fixação ${LV[i.fx].toLowerCase()} e projeção ${LV[i.pj].toLowerCase()}, na faixa de ${i.fxr} (≈ R$ ${porMl(i)} por ml)` +
+  const vale = `Vale para quem procura ${i.fam.toLowerCase()} com fixação ${LV[i.fx].toLowerCase()} e projeção ${LV[i.pj].toLowerCase()}${encPr ? "" : `, na faixa de ${i.fxr} (≈ R$ ${porMl(i)} por ml)`}` +
     (i.lb ? `. Quem usa costuma comparar com o ${i.lb}${i.gp ? `, que custa ${i.gp}` : ""}; não é igual nem cópia, mas segue a mesma linha.` : ".") +
     (i.fx <= 3 ? " Se o que você mais quer é durar o dia inteiro, veja também os parecidos abaixo." : "");
   const faq = [
     i.lb && {q: `O ${n} lembra qual perfume?`, a: `Quem usa costuma comparar com o ${i.lb}. Não é igual nem cópia, mas segue a mesma linha: ${i.w}`},
     {q: `Quanto tempo dura o ${n}?`, a: `A fixação é ${LV[i.fx].toLowerCase()} e a projeção é ${LV[i.pj].toLowerCase()}, segundo a avaliação de quem usa (${i.src}).`},
     {q: `O ${n} é masculino ou feminino?`, a: `${PUB[i.c]}. ${i.quem}`},
-    {q: `Quanto custa o ${n}?`, a: `A faixa no varejo online em dezembro de 2026 é de ${i.fxr} pelo frasco de ${i.ml}. Confira o preço final na loja.`}
+    {q: `Quanto custa o ${n}?`, a: encPr ? `Com a Bellardi, o frasco de ${i.ml} sai por ${encPr}, original e lacrado, entregue em mão em ${ENCOMENDA.cidades}. Nas lojas online, confira o preço final na loja.` : `A faixa no varejo online em dezembro de 2026 é de ${i.fxr} pelo frasco de ${i.ml}. Confira o preço final na loja.`}
   ].filter(Boolean);
   const ld = [
     {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -121,7 +122,7 @@ ${FONTS}
         <div class="meter"><small>Fixação <b>${LV[i.fx]}</b></small>${dots(i.fx)}</div>
         <div class="meter"><small>Projeção <b>${LV[i.pj]}</b></small>${dots(i.pj)}</div>
       </div>
-      <div class="facts"><span><b>${esc(i.fxr)}</b> · ≈ R$ ${porMl(i)}/ml</span><span class="proof">${esc(i.v)} avaliações na Amazon${i.fba ? " · enviado pela Amazon" : ""}</span></div>
+      <div class="facts"><span>${encPr ? `<b>${esc(encPr)}</b> com a Bellardi` : `<b>${esc(i.fxr)}</b> · ≈ R$ ${porMl(i)}/ml`}</span><span class="proof">${esc(i.v)} avaliações na Amazon${i.fba ? " · enviado pela Amazon" : ""}</span></div>
       ${encBloco(i)}<div class="btns">${pvBtn(i)}<a class="${ENCOMENDA.preco[i.id] ? "" : "amz"}" data-amz href="${amz(i.a)}" rel="sponsored noopener" target="_blank">${ENCOMENDA.preco[i.id] ? "Comprar na Amazon" : "Ver na Amazon"}</a><a href="${i.ml_link || ml(i)}" rel="sponsored noopener" target="_blank">Mercado Livre</a></div>
       <a class="share" href="https://wa.me/?text=${encodeURIComponent(n + (i.lb ? ", o árabe que lembra " + i.lb : "") + ": " + url)}" target="_blank" rel="noopener">Mandar no WhatsApp</a>
     </div>
