@@ -390,3 +390,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
   .vit-s{margin:10px 0 16px;font-size:14px}
   .vit-nota{position:static;display:block;padding:0 20px 14px;max-width:none;text-align:left}
 }
+
+/* Cartões: cena de ingredientes por família de cheiro (imagem de IA, sem frasco), atrás do frasco desenhado. */
+.item .stage{background-size:cover;background-position:center}
+.item .stage::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,rgba(7,7,11,.55),rgba(7,7,11,.15) 45%,rgba(7,7,11,.55));pointer-events:none}
+.item .stage>svg{position:relative}
+.item .stage.f-doce{background-image:url(img/familia-doce.jpg);background-image:image-set(url(img/familia-doce.webp) type("image/webp"),url(img/familia-doce.jpg) type("image/jpeg"))}
+.item .stage.f-marcante{background-image:url(img/familia-marcante.jpg);background-image:image-set(url(img/familia-marcante.webp) type("image/webp"),url(img/familia-marcante.jpg) type("image/jpeg"))}
+.item .stage.f-amadeirado{background-image:url(img/familia-amadeirado.jpg);background-image:image-set(url(img/familia-amadeirado.webp) type("image/webp"),url(img/familia-amadeirado.jpg) type("image/jpeg"))}
+.item .stage.f-fresco{background-image:url(img/familia-fresco.jpg);background-image:image-set(url(img/familia-fresco.webp) type("image/webp"),url(img/familia-fresco.jpg) type("image/jpeg"))}
+.item .stage.f-floral{background-image:url(img/familia-floral.jpg);background-image:image-set(url(img/familia-floral.webp) type("image/webp"),url(img/familia-floral.jpg) type("image/jpeg"))}

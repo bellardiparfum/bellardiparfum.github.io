@@ -258,7 +258,7 @@ function card(i){
   const top3 = [...new Set([i.s,i.h,i.b].map(x => x.split(", ")[0].replace(/ \(.*\)/,"")))];
   return `
    <article class="item" id="${i.id}" style="--glow:${i.cor}55">
-     <div class="stage">${bottle(i)}<span class="tag fam">${esc(i.fam)}</span><span class="tag pub">${PUB[i.c]}</span>${["cdni","yara","khamrah"].includes(i.id) ? `<span class="tag selo">Mais avaliado</span>` : ""}<span class="ilu">Imagem ilustrativa</span><a class="real" href="${esc(amz(i.a))}" rel="sponsored noopener" target="_blank">Ver foto real ↗</a></div>
+     <div class="stage f-${i.e[0]}">${bottle(i)}<span class="tag fam">${esc(i.fam)}</span><span class="tag pub">${PUB[i.c]}</span>${["cdni","yara","khamrah"].includes(i.id) ? `<span class="tag selo">Mais avaliado</span>` : ""}<span class="ilu">Frasco ilustrativo · fundo criado por IA</span><a class="real" href="${esc(amz(i.a))}" rel="sponsored noopener" target="_blank">Ver foto real ↗</a></div>
      <div class="body">
        <div class="mk">${esc(i.mk)}</div>
        <h3>${esc(i.n)} <span class="ml">${esc(i.ml)}</span></h3>
