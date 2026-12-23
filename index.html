@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<div class="topline"><span class="tl-x">Originais e lacrados dos Emirados</span><span>Curadoria <b>Bellardi</b> · Divinópolis · MG</span><span class="tl-x">Pix e entrega em mão por encomenda</span></div>
+<div class="topline"><span class="tl-x">Marcas originais dos Emirados</span><span>Curadoria <b>Bellardi</b> · Divinópolis · MG</span><span class="tl-x">Ficha olfativa em cada perfume</span></div>
 <div class="wrap">
 <header>
 <a class="logo" href="./" aria-label="Bellardi Parfum, início"><span class="mono">B</span><span class="word">BELLARDI</span><span class="sub">Parfum</span></a>
@@ -128,9 +128,9 @@ let AMAZON_TAG = "bellardi-20"; // reserva; o afiliados.json manda
 const NATAL_ATE = "2026-12-25";
 /* PRÉ-VENDA LOCAL: liga quando o preço do distribuidor estiver fechado (on:true). */
 /* fim = último dia de pedido (data ISO): depois dele o aviso e os botões somem sozinhos e volta a contagem do Natal. */
-const PRE_VENDA = {on:true, wa:"5537991972904", cidades:"Divinópolis e Oliveira", ate:"18/12", fim:"2026-12-18", itens:["B0B92Y18GT","B09C8VNWBP","B0B8TQ7YRW","B00M3IFUMK","B093ZM679D"], preco:{"B0B92Y18GT":"R$ 229","B09C8VNWBP":"R$ 259","B0B8TQ7YRW":"R$ 259","B00M3IFUMK":"R$ 279","B093ZM679D":"R$ 189"}};
+const PRE_VENDA = {on:false, wa:"5537991972904", cidades:"Divinópolis e Oliveira", ate:"18/12", fim:"2026-12-18", itens:["B0B92Y18GT","B09C8VNWBP","B0B8TQ7YRW","B00M3IFUMK","B093ZM679D"], preco:{"B0B92Y18GT":"R$ 229","B09C8VNWBP":"R$ 259","B0B8TQ7YRW":"R$ 259","B00M3IFUMK":"R$ 279","B093ZM679D":"R$ 189"}};
 /* Encomenda direta com a Bellardi (WhatsApp). Para trocar o preço, mude o valor; para tirar, apague a linha do perfume. */
-const ENCOMENDA = {wa:"5537991972904", cidades:"Divinópolis e Oliveira", preco:{"fakhar":"R$ 235"}};
+const ENCOMENDA = {wa:"5537991972904", cidades:"Divinópolis e Oliveira", preco:{}};
 const REVISADO_EM = "02/12/2026";
 /* id · mk marca · n nome · ml · c público (F/M/U) · fam família · e estilos do quiz · m momento · cor/sh = ilustração própria
    s/h/b = saída/coração/fundo · fx/pj = fixação/projeção (1-5) · fxr = faixa de preço de referência · a = ASIN · v = avaliações · fba · sim = parecidos · src = fonte */
@@ -241,7 +241,7 @@ function card(i){
   const top3 = [...new Set([i.s,i.h,i.b].map(x => x.split(", ")[0].replace(/ \(.*\)/,"")))];
   return `
    <article class="item" id="${i.id}" style="--glow:${i.cor}55">
-     <div class="stage">${bottle(i)}<span class="tag fam">${esc(i.fam)}</span><span class="tag pub">${PUB[i.c]}</span>${["cdni","yara","khamrah"].includes(i.id) ? `<span class="tag selo">Mais vendido</span>` : ""}<span class="ilu">Imagem ilustrativa</span><a class="real" href="${esc(amz(i.a))}" rel="sponsored noopener" target="_blank">Ver foto real ↗</a></div>
+     <div class="stage">${bottle(i)}<span class="tag fam">${esc(i.fam)}</span><span class="tag pub">${PUB[i.c]}</span>${["cdni","yara","khamrah"].includes(i.id) ? `<span class="tag selo">Mais avaliado</span>` : ""}<span class="ilu">Imagem ilustrativa</span><a class="real" href="${esc(amz(i.a))}" rel="sponsored noopener" target="_blank">Ver foto real ↗</a></div>
      <div class="body">
        <div class="mk">${esc(i.mk)}</div>
        <h3>${esc(i.n)} <span class="ml">${esc(i.ml)}</span></h3>
