@@ -312,7 +312,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .frasco .tampa{transform-box:fill-box;transform-origin:center}
 .frasco .glint{opacity:0}
 .notas{position:absolute;inset:0;z-index:3;pointer-events:none}
-.notas span{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) translate(calc(var(--x)*min(240px,38vw)),calc(var(--y)*150px));font:italic 500 19px/1 var(--serif);color:#f6e7c6;padding:9px 15px;border-radius:999px;background:rgba(20,16,12,.55);border:1px solid rgba(230,199,133,.35);box-shadow:0 0 24px rgba(216,150,70,.25);white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.notas span{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) translate(calc(var(--x)*var(--rx,240px)),calc(var(--y)*150px));font:italic 500 19px/1 var(--serif);color:#f6e7c6;padding:9px 15px;border-radius:999px;background:rgba(20,16,12,.55);border:1px solid rgba(230,199,133,.35);box-shadow:0 0 24px rgba(216,150,70,.25);white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .cena-leg{position:absolute;z-index:4;left:20px;top:18px;text-align:left}
 .cena-leg .mk{display:block;font-size:10px}
 .cena-leg a{text-decoration:none;color:var(--ink)}
@@ -324,7 +324,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .cena-dots button::after{content:"";position:absolute;inset:7px;border-radius:50%;background:rgba(230,199,133,.3)}
 .cena-dots button[aria-current="true"]::after{background:#f3dca0;box-shadow:0 0 10px #d8b46a}
 #cena-pausa{font:500 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-tx);background:rgba(7,7,11,.6);border:1px solid var(--line);border-radius:999px;padding:8px 12px;min-height:36px;cursor:pointer}
-@media (max-width:700px){.cena{height:400px;border-radius:18px}.frasco{width:138px;margin-left:-69px;bottom:40px}.notas span{font-size:15px;padding:7px 11px}.cena-leg b{font-size:22px}}
+@media (max-width:700px){.cena{height:400px;border-radius:18px}.frasco{width:132px;margin-left:-66px;bottom:40px}.notas span{font-size:13.5px;padding:6px 10px}.cena-leg b{font-size:22px}}
 @media (prefers-reduced-motion:no-preference){
  .cena.rodando .tampa{animation:tampa 8s cubic-bezier(.6,0,.3,1) both}
  .cena.rodando .glint{animation:glint 8s ease both}
@@ -337,7 +337,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 @keyframes tampa{0%,4%{transform:none}14%,72%{transform:translateY(-34px) rotate(-6deg)}84%,100%{transform:none}}
 @keyframes glint{0%,84%{opacity:0}88%{opacity:1}96%,100%{opacity:0}}
 @keyframes fumo{0%,10%{opacity:0;transform:translateY(0) scale(.6)}24%{opacity:.9}70%{opacity:.35;transform:translateY(-150px) scale(1.6)}85%,100%{opacity:0;transform:translateY(-190px) scale(1.9)}}
-@keyframes nota{0%,12%{opacity:0;transform:translate(-50%,-30%) scale(.3)}26%,64%{opacity:1;transform:translate(-50%,-50%) translate(calc(var(--x)*min(240px,38vw)),calc(var(--y)*150px)) scale(1)}45%{transform:translate(-50%,-50%) translate(calc(var(--x)*min(240px,38vw)),calc(var(--y)*150px - 8px)) scale(1)}80%,100%{opacity:0;transform:translate(-50%,-10%) scale(.3)}}
+@keyframes nota{0%,12%{opacity:0;transform:translate(-50%,-30%) scale(.3)}26%,64%{opacity:1;transform:translate(-50%,-50%) translate(calc(var(--x)*var(--rx,240px)),calc(var(--y)*150px)) scale(1)}45%{transform:translate(-50%,-50%) translate(calc(var(--x)*var(--rx,240px)),calc(var(--y)*150px - 8px)) scale(1)}80%,100%{opacity:0;transform:translate(-50%,-10%) scale(.3)}}
 @keyframes respira{0%,100%{transform:none}50%{transform:translateY(-6px)}}
 @media (prefers-reduced-motion:reduce){.cena .fumo{opacity:.4}}
 /* questionário: indicado */

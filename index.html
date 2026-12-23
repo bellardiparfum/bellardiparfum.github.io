@@ -301,7 +301,7 @@ $("dupes").innerHTML = itens.filter(i => i.lb).map(i => `<a href="#${i.id}" data
   $("cena-dots").innerHTML = ordem.map((id,n) => `<button type="button" data-k="${n}" aria-label="${esc(byId[id].n)}"></button>`).join("");
   function mostra(n){
     k = (n + ordem.length) % ordem.length; const i = byId[ordem[k]];
-    const ns = [i.s,i.h,i.b].flatMap(x => x.split(", ").slice(0,2)).map(x => x.replace(/ \(.*\)/,"")).slice(0,6);
+    const ns = [i.s,i.h,i.b].flatMap(x => x.split(", ").slice(0,2)).map(x => x.replace(/ \(.*\)/,"")).map(x => x.length > 13 ? x.split(" ")[0] : x).slice(0,6);
     notas.innerHTML = ns.map((t,j) => `<span style="--x:${pos[j][0]};--y:${pos[j][1]};--d:${j*.12}s">${esc(t)}</span>`).join("");
     cena.style.setProperty("--liq", i.cor);
     $("frasco-nome").textContent = i.n.length > 14 ? i.n.split(" ").slice(0,2).join(" ") : i.n;
@@ -317,6 +317,8 @@ $("dupes").innerHTML = itens.filter(i => i.lb).map(i => `<a href="#${i.id}" data
   document.addEventListener("visibilitychange", () => document.hidden ? clearInterval(timer) : agenda());
   calmo.addEventListener && calmo.addEventListener("change", () => { mostra(k); agenda(); });
   if (calmo.matches) $("cena-pausa").hidden = true;
+  const raio = () => cena.style.setProperty("--rx", Math.min(240, cena.clientWidth / 2 - 64) + "px");
+  raio(); addEventListener("resize", raio, {passive:true});
   mostra(0); agenda();
 })();
 const resp = {};
