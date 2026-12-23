@@ -29,6 +29,7 @@
   <nav class="crumb" aria-label="Você está em"><a href="../../">Coleção</a> / <span>Bade'e Al Oud For Glory</span></nav>
 </header>
 <main>
+  <div class="indicado" id="indicado" hidden></div>
   <div class="hero-prod">
     <div class="stage" style="--glow:#5a2d8255"><svg viewBox="0 0 100 134" role="img" aria-label="Ilustração do frasco"><defs><linearGradient id="gbadee" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs><ellipse cx="50" cy="88" rx="38" ry="42" fill="#5a2d82"/><ellipse cx="50" cy="88" rx="38" ry="42" fill="url(#gbadee)"/><rect x="38" y="4" width="24" height="24" rx="2" fill="#b8954f"/><rect x="38" y="4" width="8" height="24" fill="#fff" opacity=".25"/><rect x="42" y="28" width="16" height="8" fill="#8c6d33"/><rect x="33" y="76" width="34" height="24" fill="#f6f1e7" opacity=".92"/><rect x="35" y="78" width="30" height="20" fill="none" stroke="#9c7a3c" stroke-width=".6"/><text x="50" y="92" font-size="11" text-anchor="middle" fill="#1b1713" font-family="Georgia,serif" font-style="italic">B</text></svg><span class="tag fam">Oud amadeirado</span><span class="tag pub">Unissex</span><span class="ilu">Imagem ilustrativa</span><a class="real" data-amz href="https://www.amazon.com.br/dp/B08HVXDLXK?tag=bellardi-20" rel="sponsored noopener" target="_blank">Ver foto real ↗</a></div>
     <div class="info">
@@ -74,6 +75,23 @@ fetch("../../afiliados.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).the
   const t=j&&typeof j.amazon==="string"&&/^[\w-]{3,40}$/.test(j.amazon.trim())?j.amazon.trim():"";
   if(t) document.querySelectorAll("a[data-amz]").forEach(a=>{a.href=a.href.split("?")[0]+"?tag="+encodeURIComponent(t);});
 }).catch(()=>{});
+</script>
+<script>
+/* Vindo do questionário: mostra por que este perfume foi indicado. As respostas ficam só no endereço da página; nada é guardado. */
+(function(){
+  const r = Object.fromEntries(new URLSearchParams(location.search)); if (!r.e) return;
+  const EU = {"e":["amadeirado","marcante"],"m":["noite"],"s":"açafrão, noz-moscada, lavanda","h":"oud (agarwood), patchouli","b":"oud, almíscar, madeiras"};
+  const NOTA = {baunilha:/baunilha|fava-tonka|praliné|benjoim/, especiarias:/canela|cardamomo|pimenta|noz-moscada|açafrão|gengibre/, cafe:/café/, flores:/rosa|jasmim|flor|orquídea|tuberosa|gardênia|lavanda|gerânio|heliotrópio/, frutas:/frut|maçã|abacaxi|morango|groselha|tâmara|tangerina/, madeiras:/oud|madeira|cedro|sândalo|vetiver|patchouli|couro|bétula/, citricos:/limão|bergamota|tangerina/};
+  const p = [];
+  if (EU.e.includes(r.e)) p.push("é do estilo " + r.e);
+  if (NOTA[r.n]) for (const [k,onde] of [["s","na saída"],["h","no coração"],["b","no fundo"]]) { const hit = EU[k].split(", ").find(x => NOTA[r.n].test(x)); if (hit) { p.push("tem " + hit + " " + onde); break; } }
+  if (r.m && EU.m.includes(r.m)) p.push(r.m === "dia" ? "vai bem de dia e no trabalho" : "brilha à noite");
+  if (r.o && /^d+$/.test(r.o) && +r.o < 999) p.push("cabe em até R$ " + r.o);
+  const el = document.getElementById("indicado"), sm = document.createElement("small"), t = document.createElement("p"), a = document.createElement("a");
+  sm.textContent = "Indicado pra você"; t.textContent = p.length ? "Você pediu e ele " + p.join(", ").replace(/, ([^,]*)$/, " e $1") + "." : "Combina com o que você respondeu.";
+  a.href = "../../#qt"; a.textContent = "Refazer ou ver outras opções";
+  el.append(sm, t, a); el.hidden = false;
+})();
 </script>
 </body>
 </html>

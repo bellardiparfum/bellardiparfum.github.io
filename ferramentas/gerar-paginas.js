@@ -109,6 +109,7 @@ ${FONTS}
   <nav class="crumb" aria-label="Você está em"><a href="../../">Coleção</a> / <span>${esc(i.n)}</span></nav>
 </header>
 <main>
+  <div class="indicado" id="indicado" hidden></div>
   <div class="hero-prod">
     <div class="stage" style="--glow:${i.cor}55">${bottle(i)}<span class="tag fam">${esc(i.fam)}</span><span class="tag pub">${PUB[i.c]}</span><span class="ilu">Imagem ilustrativa</span><a class="real" data-amz href="${amz(i.a)}" rel="sponsored noopener" target="_blank">Ver foto real ↗</a></div>
     <div class="info">
@@ -142,6 +143,23 @@ ${FONTS}
 ${FOOT}
 </div>
 ${TAGJS}
+<script>
+/* Vindo do questionário: mostra por que este perfume foi indicado. As respostas ficam só no endereço da página; nada é guardado. */
+(function(){
+  const r = Object.fromEntries(new URLSearchParams(location.search)); if (!r.e) return;
+  const EU = ${JSON.stringify({e:i.e, m:i.m, s:i.s, h:i.h, b:i.b})};
+  const NOTA = {baunilha:/baunilha|fava-tonka|praliné|benjoim/, especiarias:/canela|cardamomo|pimenta|noz-moscada|açafrão|gengibre/, cafe:/café/, flores:/rosa|jasmim|flor|orquídea|tuberosa|gardênia|lavanda|gerânio|heliotrópio/, frutas:/frut|maçã|abacaxi|morango|groselha|tâmara|tangerina/, madeiras:/oud|madeira|cedro|sândalo|vetiver|patchouli|couro|bétula/, citricos:/limão|bergamota|tangerina/};
+  const p = [];
+  if (EU.e.includes(r.e)) p.push("é do estilo " + r.e);
+  if (NOTA[r.n]) for (const [k,onde] of [["s","na saída"],["h","no coração"],["b","no fundo"]]) { const hit = EU[k].split(", ").find(x => NOTA[r.n].test(x)); if (hit) { p.push("tem " + hit + " " + onde); break; } }
+  if (r.m && EU.m.includes(r.m)) p.push(r.m === "dia" ? "vai bem de dia e no trabalho" : "brilha à noite");
+  if (r.o && /^\d+$/.test(r.o) && +r.o < 999) p.push("cabe em até R$ " + r.o);
+  const el = document.getElementById("indicado"), sm = document.createElement("small"), t = document.createElement("p"), a = document.createElement("a");
+  sm.textContent = "Indicado pra você"; t.textContent = p.length ? "Você pediu e ele " + p.join(", ").replace(/, ([^,]*)$/, " e $1") + "." : "Combina com o que você respondeu.";
+  a.href = "../../#qt"; a.textContent = "Refazer ou ver outras opções";
+  el.append(sm, t, a); el.hidden = false;
+})();
+</script>
 </body>
 </html>
 `;

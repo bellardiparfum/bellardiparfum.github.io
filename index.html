@@ -23,12 +23,35 @@
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<div class="topline"><span class="tl-x">Originais dos Emirados</span><span>Curadoria <b>Bellardi</b> · Divinópolis · MG</span><span class="tl-x">Ficha olfativa em cada perfume</span></div>
+<div class="topline"><span class="tl-x">Originais e lacrados dos Emirados</span><span>Curadoria <b>Bellardi</b> · Divinópolis · MG</span><span class="tl-x">Pix e entrega em mão por encomenda</span></div>
 <div class="wrap">
 <header>
 <a class="logo" href="./" aria-label="Bellardi Parfum, início"><span class="mono">B</span><span class="word">BELLARDI</span><span class="sub">Parfum</span></a>
   <div class="rule"></div>
   <p class="kicker">La collezione araba</p>
+  <section class="cena" id="cena" aria-label="Abertura: o frasco se abre e mostra as notas do perfume">
+    <div class="cena-fundo" aria-hidden="true"><i class="fumo f1"></i><i class="fumo f2"></i><i class="fumo f3"></i>
+      <svg class="rochas" viewBox="0 0 400 80" preserveAspectRatio="none"><path d="M0 80V52l38-18 26 12 30-26 34 20 22-8 30 24 40-30 30 18 26-10 34 22 30-16 40 26 40-8V80z" fill="#0c0b10"/><path d="M0 80V64l50-10 40 10 60-14 50 12 70-16 60 14 70-8V80z" fill="#07070b"/></svg></div>
+    <div class="notas" id="notas" aria-hidden="true"></div>
+    <svg class="frasco" id="frasco" viewBox="0 0 160 230" aria-hidden="true">
+      <defs>
+        <linearGradient id="vidro" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".18" stop-color="#fff" stop-opacity=".05"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".16"/></linearGradient>
+        <linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--liq,#c47a2c)" stop-opacity=".55"/><stop offset="1" stop-color="var(--liq,#c47a2c)" stop-opacity=".95"/></linearGradient>
+        <linearGradient id="ouro" x1="0" x2="1"><stop offset="0" stop-color="#8a6428"/><stop offset=".45" stop-color="#f3dca0"/><stop offset="1" stop-color="#8a6428"/></linearGradient>
+        <radialGradient id="brilho"><stop offset="0" stop-color="#fff8e0"/><stop offset="1" stop-color="#fff8e0" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g class="tampa"><rect x="56" y="8" width="48" height="42" rx="3" fill="#121015"/><rect x="56" y="8" width="48" height="42" rx="3" fill="url(#vidro)"/><rect x="56" y="44" width="48" height="6" fill="url(#ouro)"/><circle class="glint" cx="70" cy="14" r="10" fill="url(#brilho)"/></g>
+      <rect x="66" y="50" width="28" height="14" fill="url(#ouro)"/>
+      <rect x="20" y="64" width="120" height="156" rx="10" fill="#0e0d12" stroke="rgba(230,199,133,.35)"/>
+      <rect class="liquido" x="26" y="84" width="108" height="130" rx="6" fill="url(#liq)"/>
+      <rect x="20" y="64" width="120" height="156" rx="10" fill="url(#vidro)"/>
+      <rect x="44" y="132" width="72" height="44" fill="rgba(7,7,11,.72)" stroke="url(#ouro)" stroke-width=".8"/>
+      <text x="80" y="149" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="11" letter-spacing="3" fill="#e6c785">BELLARDI</text>
+      <text id="frasco-nome" x="80" y="166" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-size="12" fill="#efe9dd">Khamrah</text>
+    </svg>
+    <div class="cena-leg"><span class="mk" id="cena-mk">Lattafa</span><a id="cena-link" href="#khamrah" data-open="khamrah"><b id="cena-n">Khamrah</b> <small id="cena-f">Doce especiado</small></a></div>
+    <div class="cena-ctl"><div class="cena-dots" id="cena-dots" role="group" aria-label="Escolher o perfume da abertura"></div><button type="button" id="cena-pausa" aria-pressed="false">Pausar</button></div>
+  </section>
   <h1>Perfumes árabes, <em>escolhidos a dedo.</em></h1>
   <p class="lead">O cheiro do perfume de grife, por uma fração do preço. Dez árabes originais que o Brasil aprovou, a partir de R$ 140 (linha leve a partir de R$ 40), com ficha olfativa e compra direto na Amazon ou no Mercado Livre.</p>
   <div class="bf" id="pv" hidden><span class="dot"></span><div><b>🎁 Presente pronto em <span id="pvc"></span>:</b> original e lacrado, embrulhado com cartão e entregue em mão. Pedidos até <span id="pva"></span>, Pix na encomenda, 7 dias pra desistir com o lacre fechado. <a class="pvlink" id="pvw" href="#colecao" rel="noopener" target="_blank">Escolher o meu no WhatsApp</a></div></div>
@@ -44,10 +67,11 @@
   <div class="bf" id="natal" hidden><span class="dot"></span><div><b>Faltam <span id="dias"></span> para o Natal.</b> Antes de fechar, confira o prazo de entrega na loja.</div></div>
   <section class="quiz" aria-labelledby="qt">
     <h2 id="qt">Qual fragrância dar (ou usar)?</h2>
-    <p class="s">Três toques, para você ou para presente. Cruzamos suas respostas com as notas de cada perfume.</p>
+    <p class="s">Poucos toques, para você ou para presente. Cruzamos suas respostas com as notas reais de cada perfume e abrimos o indicado. Nada sai do seu celular.</p>
     <div class="qrow"><span>Pra quem?</span><div class="opts" data-q="p"><button data-v="F">Pra ela</button><button data-v="M">Pra ele</button><button data-v="U">Tanto faz</button></div></div>
     <div class="qrow"><span>Que tipo de cheiro?</span><div class="opts" data-q="e"><button data-v="doce">Doce</button><button data-v="marcante">Marcante</button><button data-v="fresco">Fresco</button><button data-v="floral">Floral</button><button data-v="amadeirado">Amadeirado</button></div></div>
     <div class="qrow"><span>Até quanto?</span><div class="opts" data-q="o"><button data-v="150">Até R$ 150</button><button data-v="200">Até R$ 200</button><button data-v="999">Tanto faz</button></div></div>
+    <div class="qrow"><span>Uma nota que você ama?</span><div class="opts" data-q="n"><button data-v="baunilha">Baunilha</button><button data-v="especiarias">Canela e especiarias</button><button data-v="cafe">Café</button><button data-v="flores">Flores</button><button data-v="frutas">Frutas</button><button data-v="madeiras">Madeiras e oud</button><button data-v="citricos">Cítricos</button></div></div>
     <div class="qrow"><span>Pra quando?</span><div class="opts" data-q="m"><button data-v="dia">Dia e trabalho</button><button data-v="noite">Noite e festa</button></div></div>
     <div class="res" id="res" aria-live="polite"></div>
   </section>
@@ -217,7 +241,7 @@ function card(i){
   const top3 = [...new Set([i.s,i.h,i.b].map(x => x.split(", ")[0].replace(/ \(.*\)/,"")))];
   return `
    <article class="item" id="${i.id}" style="--glow:${i.cor}55">
-     <div class="stage">${bottle(i)}<span class="tag fam">${esc(i.fam)}</span><span class="tag pub">${PUB[i.c]}</span><span class="ilu">Imagem ilustrativa</span><a class="real" href="${esc(amz(i.a))}" rel="sponsored noopener" target="_blank">Ver foto real ↗</a></div>
+     <div class="stage">${bottle(i)}<span class="tag fam">${esc(i.fam)}</span><span class="tag pub">${PUB[i.c]}</span>${["cdni","yara","khamrah"].includes(i.id) ? `<span class="tag selo">Mais vendido</span>` : ""}<span class="ilu">Imagem ilustrativa</span><a class="real" href="${esc(amz(i.a))}" rel="sponsored noopener" target="_blank">Ver foto real ↗</a></div>
      <div class="body">
        <div class="mk">${esc(i.mk)}</div>
        <h3>${esc(i.n)} <span class="ml">${esc(i.ml)}</span></h3>
@@ -268,19 +292,61 @@ function drawLeves(){ $("leves").innerHTML = leves.map(l => { const i = byId[l.i
 drawLeves();
 $("top3").innerHTML = '<span class="t3h">Os 3 mais vendidos</span>' + ["cdni","yara","khamrah"].map(k => { const i = byId[k]; return `<div class="t3">${mini(i)}<span class="t3b"><a class="amz" href="${esc(amz(i.a))}" rel="sponsored noopener" target="_blank">Amazon</a><a href="${esc(i.ml_link || busca(nome(i)))}" rel="sponsored noopener" target="_blank">Mercado Livre</a></span>${pvOn(i) ? `<a class="t3p" href="${pvHref(i)}" rel="noopener" target="_blank">🎁 Presente pronto · ${PRE_VENDA.preco[i.a]}</a>` : ""}</div>`; }).join("");
 $("dupes").innerHTML = itens.filter(i => i.lb).map(i => `<a href="#${i.id}" data-open="${i.id}">${esc(i.lb)} <b>${esc(i.n)}</b></a>`).join("");
+/* Abertura: o frasco abre, as notas reais de cada perfume saem e voltam. Leve: só transform e opacity; para fora da tela e com movimento reduzido. */
+(function(){
+  const ordem = ["khamrah","cdni","yara","asad","fakhar","sabah"], cena = $("cena"), notas = $("notas");
+  const calmo = matchMedia("(prefers-reduced-motion: reduce)");
+  let k = 0, timer = null, pausado = false;
+  const pos = [[-1,-.55],[1,-.6],[-1.12,.1],[1.12,.05],[-.86,.7],[.9,.72]];
+  $("cena-dots").innerHTML = ordem.map((id,n) => `<button type="button" data-k="${n}" aria-label="${esc(byId[id].n)}"></button>`).join("");
+  function mostra(n){
+    k = (n + ordem.length) % ordem.length; const i = byId[ordem[k]];
+    const ns = [i.s,i.h,i.b].flatMap(x => x.split(", ").slice(0,2)).map(x => x.replace(/ \(.*\)/,"")).slice(0,6);
+    notas.innerHTML = ns.map((t,j) => `<span style="--x:${pos[j][0]};--y:${pos[j][1]};--d:${j*.12}s">${esc(t)}</span>`).join("");
+    cena.style.setProperty("--liq", i.cor);
+    $("frasco-nome").textContent = i.n.length > 14 ? i.n.split(" ").slice(0,2).join(" ") : i.n;
+    $("cena-mk").textContent = i.mk; $("cena-n").textContent = i.n; $("cena-f").textContent = i.fam;
+    $("cena-link").href = "#" + i.id; $("cena-link").dataset.open = i.id;
+    $("cena-dots").querySelectorAll("button").forEach((b,j) => b.setAttribute("aria-current", j===k ? "true" : "false"));
+    cena.classList.remove("rodando"); void cena.offsetWidth; if (!calmo.matches) cena.classList.add("rodando");
+  }
+  function agenda(){ clearInterval(timer); if (!pausado && !calmo.matches) timer = setInterval(() => mostra(k+1), 8000); }
+  $("cena-dots").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { mostra(+b.dataset.k); agenda(); } });
+  $("cena-pausa").addEventListener("click", e => { pausado = !pausado; e.currentTarget.textContent = pausado ? "Continuar" : "Pausar"; e.currentTarget.setAttribute("aria-pressed", pausado); cena.classList.toggle("parado", pausado); agenda(); });
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => es.forEach(x => { cena.classList.toggle("fora", !x.isIntersecting); if (x.isIntersecting) agenda(); else clearInterval(timer); })).observe(cena);
+  document.addEventListener("visibilitychange", () => document.hidden ? clearInterval(timer) : agenda());
+  calmo.addEventListener && calmo.addEventListener("change", () => { mostra(k); agenda(); });
+  if (calmo.matches) $("cena-pausa").hidden = true;
+  mostra(0); agenda();
+})();
 const resp = {};
 document.querySelectorAll(".opts").forEach(g => g.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   g.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
   resp[g.dataset.q] = b.dataset.v; quiz();
 }));
+const NOTA = {baunilha:["baunilha",/baunilha|fava-tonka|praliné|benjoim/], especiarias:["especiarias",/canela|cardamomo|pimenta|noz-moscada|açafrão|gengibre/], cafe:["café",/café/], flores:["flores",/rosa|jasmim|flor|orquídea|tuberosa|gardênia|lavanda|gerânio|heliotrópio/], frutas:["frutas",/frut|maçã|abacaxi|morango|groselha|tâmara|tangerina/], madeiras:["madeiras",/oud|madeira|cedro|sândalo|vetiver|patchouli|couro|bétula/], citricos:["cítricos",/limão|bergamota|tangerina/]};
+const CAMADA = [["s","na saída"],["h","no coração"],["b","no fundo"]];
+function achaNota(i, n){ if (!NOTA[n]) return null; for (const [k,onde] of CAMADA) { const hit = i[k].split(", ").find(x => NOTA[n][1].test(x)); if (hit) return hit + " " + onde; } return null; }
+function motivo(i, r){
+  const p = [];
+  if (r.e && i.e.includes(r.e)) p.push("é do estilo " + r.e);
+  const n = achaNota(i, r.n); if (n) p.push("tem " + n);
+  if (r.m && i.m.includes(r.m)) p.push(r.m === "dia" ? "vai bem de dia e no trabalho" : "brilha à noite");
+  if (r.o && +r.o < 999) p.push("cabe em até R$ " + r.o);
+  return p.length ? "Você pediu e ele " + p.join(", ").replace(/, ([^,]*)$/, " e $1") + "." : "";
+}
 function quiz(){
   if (!resp.p || !resp.e) { $("res").innerHTML = ""; return; }
   const teto = +(resp.o || 999);
   const pts = i => (resp.p === "U" ? (i.c === "U" ? 2 : 1) : (i.c === resp.p ? 3 : i.c === "U" ? 2 : -9))
-    + (i.e[0] === resp.e ? 3 : i.e.includes(resp.e) ? 2 : 0) + (resp.m && i.m.includes(resp.m) ? 1 : 0) + i.fx * 0.1;
-  const top = itens.filter(i => preco(i) <= teto).map(i => [pts(i), i]).filter(x => x[0] > 0).sort((a,b) => b[0]-a[0]).slice(0,2);
-  $("res").innerHTML = top.length ? top.map(([,i]) => mini(i)).join("") : `<p class="s">Nada nessa faixa com esse estilo. Tente "Até R$ 200".</p>`;
+    + (i.e[0] === resp.e ? 3 : i.e.includes(resp.e) ? 2 : 0) + (resp.m && i.m.includes(resp.m) ? 1 : 0) + (achaNota(i, resp.n) ? 2 : 0) + i.fx * 0.1;
+  const top = itens.filter(i => preco(i) <= teto).map(i => [pts(i), i]).filter(x => x[0] > 0).sort((a,b) => b[0]-a[0]).slice(0,3);
+  if (!top.length) { $("res").innerHTML = `<p class="s">Nada nessa faixa com esse estilo. Tente "Até R$ 200".</p>`; return; }
+  const [i] = top[0], q = new URLSearchParams(Object.entries(resp).filter(([,v]) => v)).toString();
+  $("res").innerHTML = `<div class="indic"><small>Indicado pra você</small><b>${esc(nome(i))}</b><p>${esc(motivo(i, resp))}</p><a class="indic-go" href="perfume/${i.id}/?${q}">Abrir o ${esc(i.n)}</a></div>`
+    + (top.length > 1 ? `<p class="s">Também combinam com você:</p>` + top.slice(1).map(([,j]) => mini(j)).join("") : "")
+    + `<p class="s"><a href="#colecao">Ver os 10 e escolher outro</a></p>`;
 }
 draw();
 fetch("afiliados.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{
