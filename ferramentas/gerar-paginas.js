@@ -95,7 +95,7 @@ ${FONTS}
 <link rel="stylesheet" href="../../estilo.css">
 </head>
 <body>
-<div class="topline">Curadoria <b>Bellardi</b> · Divinópolis · MG</div>
+<div class="topline"><span class="tl-x">Originais dos Emirados</span><span>Curadoria <b>Bellardi</b> · Divinópolis · MG</span><span class="tl-x">Ficha olfativa em cada perfume</span></div>
 <div class="wrap prod">
 <header>
   ${LOGO}
@@ -185,7 +185,7 @@ ${FONTS}
 <link rel="stylesheet" href="../estilo.css">
 </head>
 <body>
-<div class="topline">Curadoria <b>Bellardi</b> · Divinópolis · MG</div>
+<div class="topline"><span class="tl-x">Originais dos Emirados</span><span>Curadoria <b>Bellardi</b> · Divinópolis · MG</span><span class="tl-x">Ficha olfativa em cada perfume</span></div>
 <div class="wrap guide guia">
 <header>
   ${LOGO.replace('href="../../"', 'href="../"')}
@@ -259,7 +259,7 @@ ${FONTS}
 <link rel="stylesheet" href="../estilo.css">
 </head>
 <body>
-<div class="topline">Curadoria <b>Bellardi</b> · Divinópolis · MG</div>
+<div class="topline"><span class="tl-x">Originais dos Emirados</span><span>Curadoria <b>Bellardi</b> · Divinópolis · MG</span><span class="tl-x">Ficha olfativa em cada perfume</span></div>
 <div class="wrap guide guia">
 <header>
   ${LOGO.replace('href="../../"', 'href="../"')}
@@ -316,7 +316,7 @@ ${FONTS}
 <style>.rk{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px 18px;margin:12px 0}.rk .pos{font:500 34px/1 var(--serif);color:var(--gold-tx);min-width:30px}.rk b{font:600 22px/1.2 var(--serif)}.rk small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}.rk p{margin:8px 0}.rk .meters{display:flex;gap:22px;margin:6px 0 10px}.rk a{text-decoration:none}.rk .btns{display:flex;gap:8px;flex-wrap:wrap}.rk .btns a{border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center;font-size:14px}.rk .btns a.amz{background:var(--btn);color:var(--btn-tx);border-color:var(--btn)}</style>
 </head>
 <body>
-<div class="topline">Curadoria <b>Bellardi</b> · Divinópolis · MG</div>
+<div class="topline"><span class="tl-x">Originais dos Emirados</span><span>Curadoria <b>Bellardi</b> · Divinópolis · MG</span><span class="tl-x">Ficha olfativa em cada perfume</span></div>
 <div class="wrap guide guia">
 <header>
   ${LOGO.replace('href="../../"', 'href="../"')}

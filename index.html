@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<div class="topline">Curadoria <b>Bellardi</b> · Divinópolis · MG</div>
+<div class="topline"><span class="tl-x">Originais dos Emirados</span><span>Curadoria <b>Bellardi</b> · Divinópolis · MG</span><span class="tl-x">Ficha olfativa em cada perfume</span></div>
 <div class="wrap">
 <header>
 <a class="logo" href="./" aria-label="Bellardi Parfum, início"><span class="mono">B</span><span class="word">BELLARDI</span><span class="sub">Parfum</span></a>
@@ -34,6 +34,12 @@
   <div class="bf" id="pv" hidden><span class="dot"></span><div><b>🎁 Presente pronto em <span id="pvc"></span>:</b> original e lacrado, embrulhado com cartão e entregue em mão. Pedidos até <span id="pva"></span>, Pix na encomenda, 7 dias pra desistir com o lacre fechado. <a class="pvlink" id="pvw" href="#colecao" rel="noopener" target="_blank">Escolher o meu no WhatsApp</a></div></div>
   <div class="top3" id="top3" aria-label="Mais vendidos"></div>
   <div class="hero-cta"><a class="solid" href="#colecao">Ver os 10</a><a href="#qt">Escolher um presente</a></div>
+  <nav class="atalhos" aria-label="Escolher por perfil">
+    <a href="#colecao" data-c="F"><small>Pra ela</small><b>Doces e florais</b></a>
+    <a href="#colecao" data-c="M"><small>Pra ele</small><b>Marcantes e frescos</b></a>
+    <a href="#colecao" data-c="doce"><small>Assinatura</small><b>Os doces famosos</b></a>
+    <a href="#colecao" data-c="150"><small>Pra começar</small><b>Até R$ 150</b></a>
+  </nav>
   <ul class="trust"><li>Marcas originais dos Emirados</li><li>Na Amazon, no Mercado Livre ou em mão com Pix</li></ul>
   <div class="bf" id="natal" hidden><span class="dot"></span><div><b>Faltam <span id="dias"></span> para o Natal.</b> Antes de fechar, confira o prazo de entrega na loja.</div></div>
   <section class="quiz" aria-labelledby="qt">
@@ -72,7 +78,7 @@
   <details><summary>Qual árabe lembra o Sauvage Elixir?</summary><p>O Lattafa Asad: pimenta-preta, tabaco, café e baunilha. É mais doce e mais barato.</p></details>
   <details><summary>Khamrah é parecido com qual perfume?</summary><p>A comunidade compara o Khamrah ao Angels' Share, da Kilian: canela, tâmara, praliné e baunilha. Se quiser menos doce, vá de Khamrah Qahwa, que leva café.</p></details>
   <details><summary>Perfume árabe é original?</summary><p>Lattafa, Armaf e Al Wataniah são marcas reais dos Emirados, não réplicas. O cuidado é com o vendedor: prefira "enviado pela Amazon" ou loja oficial e peça nota fiscal. <a href="original/">Guia: como saber se é original</a>.</p></details>
-  <details><summary>Qual perfume árabe dar de presente de Natal?</summary><p>Pra ela, Yara (doce cremoso) ou Sabah Al Ward (floral, o mais em conta). Pra ele, Asad (marcante) ou Fakhar Black (fresco, pro dia). Sem saber o gosto, Khamrah agrada os dois.</p></details>
+  <details><summary>Qual perfume árabe dar de presente?</summary><p>Pra ela, Yara (doce cremoso) ou Sabah Al Ward (floral, o mais em conta). Pra ele, Asad (marcante) ou Fakhar Black (fresco, pro dia). Sem saber o gosto, Khamrah agrada os dois.</p></details>
 </section>
 <section class="aviso" aria-labelledby="av">
   <h2 id="av">Quer saber quando baixar o preço?</h2>
@@ -233,9 +239,14 @@ function draw(){
   const lista = itens.filter(i => (cur === "Tudo" || i.c === cur || i.e.includes(cur) || (/^\d+$/.test(cur) && preco(i) <= +cur)) &&
     (!termo || norm([i.mk,i.n,i.w,i.s,i.h,i.b,i.fam,PUB[i.c],i.lb||""].join(" ")).includes(norm(termo))));
   $("g").innerHTML = lista.map(card).join("");
+  if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion:no-preference)").matches) {
+    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), {rootMargin:"0px 0px -8% 0px"});
+    $("g").querySelectorAll(".item").forEach(el => { el.classList.add("rv"); el.style.animation = "none"; io.observe(el); });
+  }
   $("empty").style.display = lista.length ? "none" : "block";
   if (!lista.length) $("sug").innerHTML = ["khamrah","yara","asad"].map(k => mini(byId[k])).join("");
 }
+document.querySelectorAll(".atalhos a").forEach(a => a.addEventListener("click", e => { e.preventDefault(); cur = a.dataset.c; termo = ""; $("q").value = ""; draw(); $("colecao").scrollIntoView({behavior:"smooth", block:"start"}); }));
 $("f").addEventListener("click", e => { const c = e.target.dataset.c; if (c) { cur = c; draw(); } });
 $("q").addEventListener("input", e => { termo = e.target.value.trim(); draw(); });
 /* Quiz: soma pontos por público, estilo e momento; mostra os 2 melhores */
