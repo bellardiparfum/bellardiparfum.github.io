@@ -20,6 +20,7 @@ const code = [
 ].join("\n");
 const {itens, PUB, LV, esc, bottle, dots, preco} = new Function(code)();
 const PRE_VENDA = new Function(pick("const PRE_VENDA = {", "};") + "\nreturn PRE_VENDA;")();
+const ENCOMENDA = new Function(pick("const ENCOMENDA = {", "};") + "\nreturn ENCOMENDA;")();
 const byId = Object.fromEntries(itens.map(i => [i.id, i]));
 const nome = i => i.mk + " " + i.n;
 const TAG = (JSON.parse(fs.readFileSync(path.join(ROOT, "afiliados.json"), "utf8")).amazon || "").trim();
@@ -45,6 +46,12 @@ const FOOT = `<footer>
   <p>Faixa de preço = referência do varejo online em dez/2026. A ilustração do frasco é própria e não reproduz a embalagem real. As marcas citadas como comparação pertencem aos seus donos; a comparação é a opinião de quem usa, não uma cópia.</p>
 </footer>`;
 
+/* Encomenda direta com a Bellardi: botão de WhatsApp com o preço dele, nos perfumes do ENCOMENDA do index.html. */
+function encBloco(i) {
+  const pr = ENCOMENDA.preco[i.id]; if (!pr) return "";
+  const t = "Oi! Vim pela Bellardi Parfum e quero encomendar o " + nome(i) + " " + i.ml + " (" + pr + "), com entrega em mão. Pode me passar o prazo?";
+  return `<div class="enc"><a class="encbtn" href="https://wa.me/${ENCOMENDA.wa}?text=${encodeURIComponent(t)}" rel="noopener" target="_blank">Encomendar com a Bellardi · ${esc(pr)}</a><p>Original e lacrado, entregue em mão em ${esc(ENCOMENDA.cidades)}. Pagamento por Pix e prazo combinado no WhatsApp. Prefere comprar você mesmo? Nas lojas online ele sai por ${esc(i.fxr)}, pelos botões abaixo.</p></div>`;
+}
 /* Pré-venda local: botão "Presente pronto" nos perfumes da pré-venda. Some sozinho depois de PRE_VENDA.fim. */
 function pvBtn(i) {
   if (!PRE_VENDA.on || !PRE_VENDA.itens.includes(i.a)) return "";
@@ -114,7 +121,7 @@ ${FONTS}
         <div class="meter"><small>Projeção <b>${LV[i.pj]}</b></small>${dots(i.pj)}</div>
       </div>
       <div class="facts"><span><b>${esc(i.fxr)}</b> · ≈ R$ ${porMl(i)}/ml</span><span class="proof">${esc(i.v)} avaliações na Amazon${i.fba ? " · enviado pela Amazon" : ""}</span></div>
-      <div class="btns">${pvBtn(i)}<a class="amz" data-amz href="${amz(i.a)}" rel="sponsored noopener" target="_blank">Ver na Amazon</a><a href="${i.ml_link || ml(i)}" rel="sponsored noopener" target="_blank">Mercado Livre</a></div>
+      ${encBloco(i)}<div class="btns">${pvBtn(i)}<a class="${ENCOMENDA.preco[i.id] ? "" : "amz"}" data-amz href="${amz(i.a)}" rel="sponsored noopener" target="_blank">${ENCOMENDA.preco[i.id] ? "Comprar na Amazon" : "Ver na Amazon"}</a><a href="${i.ml_link || ml(i)}" rel="sponsored noopener" target="_blank">Mercado Livre</a></div>
       <a class="share" href="https://wa.me/?text=${encodeURIComponent(n + (i.lb ? ", o árabe que lembra " + i.lb : "") + ": " + url)}" target="_blank" rel="noopener">Mandar no WhatsApp</a>
     </div>
   </div>
