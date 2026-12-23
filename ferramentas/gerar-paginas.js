@@ -309,11 +309,12 @@ ${FOOT}
 }
 
 /* Páginas de busca: /fixacao/ (ranking de fixação), /feminino/ e /masculino/ */
-function guia({dir, titulo, desc, kicker, h1, lead, lista, extra = "", faq = []}) {
+function guia({dir, titulo, desc, kicker, h1, lead, lista, extra = "", faq = [], precoBellardi = false}) {
+  const fx = i => precoBellardi && ENCOMENDA.preco[i.id] ? ENCOMENDA.preco[i.id] + " com a Bellardi" : i.fxr;
   const url = `${BASE}/${dir}/`;
   const card = (i, n) => `    <article class="rk" id="${i.id}">
       <span class="pos">${n}</span>
-      <div><a href="../perfume/${i.id}/"><b>${esc(nome(i))}</b></a><small>${esc(i.fam)} · ${PUB[i.c]} · ${esc(i.fxr)}</small>
+      <div><a href="../perfume/${i.id}/"><b>${esc(nome(i))}</b></a><small>${esc(i.fam)} · ${PUB[i.c]} · ${esc(fx(i))}</small>
       <p>${esc(i.w)}</p>
       <div class="meters"><div class="meter"><small>Fixação <b>${LV[i.fx]}</b></small>${dots(i.fx)}</div><div class="meter"><small>Projeção <b>${LV[i.pj]}</b></small>${dots(i.pj)}</div></div>
       <div class="btns">${pvBtn(i)}<a class="amz" data-amz href="${amz(i.a)}" rel="sponsored noopener" target="_blank">Ver na Amazon</a><a href="${i.ml_link || ml(i)}" rel="sponsored noopener" target="_blank">Mercado Livre</a></div></div>
@@ -385,7 +386,7 @@ guia({dir: "feminino", titulo: "Perfume árabe feminino: os mais vendidos, do do
   faq: [{q: "Qual o perfume árabe feminino mais vendido?", a: "O Lattafa Yara, com mais de 48 mil avaliações na Amazon: orquídea, frutas e baunilha cremosa."},
         {q: "Qual perfume árabe feminino é mais barato?", a: "O Sabah Al Ward, da Al Wataniah, na faixa de " + byId.sabah.fxr + ": flor de laranjeira, cacau e baunilha."}]});
 const masc = itens.filter(i => i.c !== "F").sort((a, b) => (a.c === "M" ? 0 : 1) - (b.c === "M" ? 0 : 1) || b.fx - a.fx);
-guia({dir: "masculino", titulo: "Perfume árabe masculino: os mais vendidos, do fresco ao marcante · Bellardi Parfum",
+guia({dir: "masculino", precoBellardi: true, titulo: "Perfume árabe masculino: os mais vendidos, do fresco ao marcante · Bellardi Parfum",
   desc: "Asad, Club de Nuit Intense, Fakhar Black e os unissex que eles mais usam. Notas, fixação, projeção e faixa de preço de cada um.",
   kicker: "Pra ele", h1: "Perfume árabe <em>masculino.</em>",
   lead: "Os masculinos da coleção primeiro, depois os unissex que eles mais usam. Toque no nome para ver a ficha completa.",

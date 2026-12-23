@@ -282,7 +282,8 @@ document.querySelectorAll(".atalhos a").forEach(a => a.addEventListener("click",
 $("f").addEventListener("click", e => { const c = e.target.dataset.c; if (c) { cur = c; draw(); } });
 $("q").addEventListener("input", e => { termo = e.target.value.trim(); draw(); });
 /* Quiz: soma pontos por público, estilo e momento; mostra os 2 melhores */
-const preco = i => +i.fxr.match(/\d+/)[0];
+/* Preço usado no questionário e nos filtros: com encomenda direta, o da Bellardi (ex.: Fakhar a R$ 235). */
+const preco = i => +(encPr(i) || i.fxr).match(/\d+/)[0];
 const mini = i => `<a href="#${i.id}" data-open="${i.id}">${bottle(i).replace('id="g','id="m'+Math.random().toString(36).slice(2,6))}<div><b>${esc(nome(i))}</b><small>${esc(i.fam)} · ${esc(faixa(i))}${i.lb ? " · lembra " + esc(i.lb) : ""}</small></div></a>`;
 function abrir(id){ cur = "Tudo"; termo = ""; $("q").value = ""; draw();
   const el = $(id); el.querySelector("details").open = true;
