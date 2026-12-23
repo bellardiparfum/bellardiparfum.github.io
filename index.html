@@ -304,7 +304,7 @@ $("dupes").innerHTML = itens.filter(i => i.lb).map(i => `<a href="#${i.id}" data
     const ns = [i.s,i.h,i.b].flatMap(x => x.split(", ").slice(0,2)).map(x => x.replace(/ \(.*\)/,"")).map(x => x.length > 13 ? x.split(" ")[0] : x).slice(0,6);
     notas.innerHTML = ns.map((t,j) => `<span style="--x:${pos[j][0]};--y:${pos[j][1]};--d:${j*.12}s">${esc(t)}</span>`).join("");
     cena.style.setProperty("--liq", i.cor);
-    $("frasco-nome").textContent = i.n.length > 14 ? i.n.split(" ").slice(0,2).join(" ") : i.n;
+    $("frasco-nome").textContent = i.n.split(" ").reduce((a,w) => (a + " " + w).trim().length <= 13 ? (a + " " + w).trim() : a, "") || i.n.split(" ")[0];
     $("cena-mk").textContent = i.mk; $("cena-n").textContent = i.n; $("cena-f").textContent = i.fam;
     $("cena-link").href = "#" + i.id; $("cena-link").dataset.open = i.id;
     $("cena-dots").querySelectorAll("button").forEach((b,j) => b.setAttribute("aria-current", j===k ? "true" : "false"));
@@ -345,7 +345,7 @@ function quiz(){
     + (i.e[0] === resp.e ? 3 : i.e.includes(resp.e) ? 2 : 0) + (resp.m && i.m.includes(resp.m) ? 1 : 0) + (achaNota(i, resp.n) ? 2 : 0) + i.fx * 0.1;
   const top = itens.filter(i => preco(i) <= teto).map(i => [pts(i), i]).filter(x => x[0] > 0).sort((a,b) => b[0]-a[0]).slice(0,3);
   if (!top.length) { $("res").innerHTML = `<p class="s">Nada nessa faixa com esse estilo. Tente "Até R$ 200".</p>`; return; }
-  const [i] = top[0], q = new URLSearchParams(Object.entries(resp).filter(([,v]) => v)).toString();
+  const i = top[0][1], q = new URLSearchParams(Object.entries(resp).filter(([,v]) => v)).toString();
   $("res").innerHTML = `<div class="indic"><small>Indicado pra você</small><b>${esc(nome(i))}</b><p>${esc(motivo(i, resp))}</p><a class="indic-go" href="perfume/${i.id}/?${q}">Abrir o ${esc(i.n)}</a></div>`
     + (top.length > 1 ? `<p class="s">Também combinam com você:</p>` + top.slice(1).map(([,j]) => mini(j)).join("") : "")
     + `<p class="s"><a href="#colecao">Ver os 10 e escolher outro</a></p>`;
