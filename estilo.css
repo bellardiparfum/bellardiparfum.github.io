@@ -380,11 +380,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 @keyframes vitLuz{from{opacity:.35;transform:scale(.9)}to{opacity:.85;transform:scale(1.08)}}
 @keyframes vitSobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (max-width:700px){
-  .vitrine{aspect-ratio:4/5;margin:14px 12px 8px;border-radius:20px}
+  .vitrine{aspect-ratio:auto;margin:14px 12px 8px;border-radius:20px}
+  .vit-img{display:block;position:relative;aspect-ratio:4/5;overflow:hidden}
   .vit-img img{object-position:50% 40%}
-  .vitrine::after{background:linear-gradient(0deg,rgba(5,4,7,.96) 0%,rgba(5,4,7,.75) 32%,transparent 62%)}
-  .vit-tx{left:20px;right:20px;top:auto;bottom:34px;transform:none;max-width:none}
-  .vit-luz{left:40%;top:18%;width:40%}
+  .vitrine::after{background:linear-gradient(0deg,#050407 0%,rgba(5,4,7,.55) 22%,transparent 45%);height:calc(100vw*1.25);bottom:auto}
+  .vit-fumo,.vit-luz{bottom:auto;height:calc(100vw*1.25)}
+  .vit-luz{left:40%;top:16%;width:40%;height:auto}
+  .vit-tx{position:relative;left:auto;top:auto;transform:none;max-width:none;padding:0 20px 14px;margin-top:-70px}
   .vit-s{margin:10px 0 16px;font-size:14px}
-  .vit-nota{left:20px;right:20px;bottom:10px;max-width:none;text-align:left}
+  .vit-nota{position:static;display:block;padding:0 20px 14px;max-width:none;text-align:left}
 }
