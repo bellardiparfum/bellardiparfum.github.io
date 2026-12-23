@@ -232,9 +232,11 @@ function pvHref(i){ const pr = PRE_VENDA.preco[i.a] || "";
 function pv(i){ if(!pvOn(i)) return ""; const pr = PRE_VENDA.preco[i.a] || "";
   return `<a class="amz" style="background:var(--ok);border-color:var(--ok);color:var(--ok-ink)" href="${pvHref(i)}" rel="noopener" target="_blank">Presente pronto${pr ? " · " + pr : ""}</a>`; }
 const encPr = i => ENCOMENDA.preco[i.id] || "";
+/* Preço que a vitrine mostra: com encomenda direta, o da Bellardi; sem, a faixa das lojas. */
+const faixa = i => encPr(i) ? encPr(i) + " com a Bellardi" : i.fxr;
 function encHref(i){ return `https://wa.me/${ENCOMENDA.wa}?text=${encodeURIComponent("Oi! Vim pela Bellardi Parfum e quero encomendar o " + nome(i) + " " + i.ml + " (" + encPr(i) + "), com entrega em mão. Pode me passar o prazo?")}`; }
 function enc(i){ if(!encPr(i)) return "";
-  return `<div class="enc"><a class="encbtn" href="${encHref(i)}" rel="noopener" target="_blank">Encomendar com a Bellardi · ${esc(encPr(i))}</a><p>Original e lacrado, entregue em mão em ${esc(ENCOMENDA.cidades)}. Pagamento por Pix e prazo combinado no WhatsApp. Prefere comprar você mesmo? Nas lojas online ele sai por ${esc(i.fxr)}, pelos botões abaixo.</p></div>`; }
+  return `<div class="enc"><a class="encbtn" href="${encHref(i)}" rel="noopener" target="_blank">Encomendar com a Bellardi · ${esc(encPr(i))}</a><p>Original e lacrado, entregue em mão em ${esc(ENCOMENDA.cidades)}. Pagamento por Pix e prazo combinado no WhatsApp. Prefere comprar você mesmo? Ele também está nas lojas online, pelos botões abaixo.</p></div>`; }
 function btn(href, cls, label){ return href ? `<a class="${cls}" href="${esc(href)}" rel="sponsored noopener" target="_blank">${label}</a>` : ""; }
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 function card(i){
@@ -252,10 +254,10 @@ function card(i){
          <div class="meter"><small>Fixação <b>${LV[i.fx]}</b></small>${dots(i.fx)}</div>
          <div class="meter"><small>Projeção <b>${LV[i.pj]}</b></small>${dots(i.pj)}</div>
        </div>
-       <div class="facts"><span><b>${esc(i.fxr)}</b> · ≈ R$ ${(preco(i)/parseInt(i.ml)).toFixed(2).replace(".",",")}/ml</span><span class="proof">${esc(i.v)} avaliações na Amazon${i.fba ? " · enviado pela Amazon" : ""}</span></div>
+       <div class="facts"><span>${encPr(i) ? `<b>${esc(encPr(i))}</b> com a Bellardi` : `<b>${esc(i.fxr)}</b> · ≈ R$ ${(preco(i)/parseInt(i.ml)).toFixed(2).replace(".",",")}/ml`}</span><span class="proof">${esc(i.v)} avaliações na Amazon${i.fba ? " · enviado pela Amazon" : ""}</span></div>
        <details><summary>Ficha olfativa</summary>
          <div class="pyr"><div><b>Saída</b>${esc(i.s)}</div><div><b>Coração</b>${esc(i.h)}</div><div><b>Fundo</b>${esc(i.b)}</div></div>
-         <dl><dt>Para quem</dt><dd>${esc(i.quem)}</dd><dt>Ocasião</dt><dd>${esc(i.oc)}</dd><dt>Tamanho</dt><dd>${esc(i.ml)}</dd><dt>Faixa</dt><dd>${esc(i.fxr)} (referência dez/2026)</dd></dl>
+         <dl><dt>Para quem</dt><dd>${esc(i.quem)}</dd><dt>Ocasião</dt><dd>${esc(i.oc)}</dd><dt>Tamanho</dt><dd>${esc(i.ml)}</dd>${encPr(i) ? `<dt>Preço</dt><dd>${esc(encPr(i))} com a Bellardi, entregue em mão</dd>` : `<dt>Faixa</dt><dd>${esc(i.fxr)} (referência dez/2026)</dd>`}</dl>
          <div class="sim"><span class="ml">Parecidos:</span>${i.sim.map(k => `<a href="#${k}">${esc(byId[k].n)}</a>`).join("")}</div>
          <p class="src">Fonte das notas: ${esc(i.src)}.</p>
        </details>
@@ -281,7 +283,7 @@ $("f").addEventListener("click", e => { const c = e.target.dataset.c; if (c) { c
 $("q").addEventListener("input", e => { termo = e.target.value.trim(); draw(); });
 /* Quiz: soma pontos por público, estilo e momento; mostra os 2 melhores */
 const preco = i => +i.fxr.match(/\d+/)[0];
-const mini = i => `<a href="#${i.id}" data-open="${i.id}">${bottle(i).replace('id="g','id="m'+Math.random().toString(36).slice(2,6))}<div><b>${esc(nome(i))}</b><small>${esc(i.fam)} · ${esc(i.fxr)}${i.lb ? " · lembra " + esc(i.lb) : ""}</small></div></a>`;
+const mini = i => `<a href="#${i.id}" data-open="${i.id}">${bottle(i).replace('id="g','id="m'+Math.random().toString(36).slice(2,6))}<div><b>${esc(nome(i))}</b><small>${esc(i.fam)} · ${esc(faixa(i))}${i.lb ? " · lembra " + esc(i.lb) : ""}</small></div></a>`;
 function abrir(id){ cur = "Tudo"; termo = ""; $("q").value = ""; draw();
   const el = $(id); el.querySelector("details").open = true;
   history.replaceState(null, "", "#" + id); el.scrollIntoView({behavior:"smooth", block:"start"}); }
