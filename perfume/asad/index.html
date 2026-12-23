@@ -86,7 +86,7 @@ fetch("../../afiliados.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).the
   if (EU.e.includes(r.e)) p.push("é do estilo " + r.e);
   if (NOTA[r.n]) for (const [k,onde] of [["s","na saída"],["h","no coração"],["b","no fundo"]]) { const hit = EU[k].split(", ").find(x => NOTA[r.n].test(x)); if (hit) { p.push("tem " + hit + " " + onde); break; } }
   if (r.m && EU.m.includes(r.m)) p.push(r.m === "dia" ? "vai bem de dia e no trabalho" : "brilha à noite");
-  if (r.o && /^d+$/.test(r.o) && +r.o < 999) p.push("cabe em até R$ " + r.o);
+  if (r.o && /^[0-9]+$/.test(r.o) && +r.o < 999) p.push("cabe em até R$ " + r.o);
   const el = document.getElementById("indicado"), sm = document.createElement("small"), t = document.createElement("p"), a = document.createElement("a");
   sm.textContent = "Indicado pra você"; t.textContent = p.length ? "Você pediu e ele " + p.join(", ").replace(/, ([^,]*)$/, " e $1") + "." : "Combina com o que você respondeu.";
   a.href = "../../#qt"; a.textContent = "Refazer ou ver outras opções";
